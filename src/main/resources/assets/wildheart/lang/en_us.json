@@ -1,0 +1,13 @@
+{
+  "itemGroup.wildheart": "WildHeart Tab",
+  "block.wildheart.example_block": "Example Block",
+  "item.wildheart.example_item": "Example Item",
+
+  "wildheart.configuration.title": "WildHeart Configs",
+  "wildheart.configuration.section.wildheart.common.toml": "WildHeart Configs",
+  "wildheart.configuration.section.wildheart.common.toml.title": "WildHeart Configs",
+  "wildheart.configuration.items": "Item List",
+  "wildheart.configuration.logDirtBlock": "Log Dirt Block",
+  "wildheart.configuration.magicNumberIntroduction": "Magic Number Text",
+  "wildheart.configuration.magicNumber": "Magic Number"
+}
