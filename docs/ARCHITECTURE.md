@@ -3,6 +3,7 @@
 Detailed subsystem designs live in [`docs/design/`](design/):
 [Seasons & Time](design/SEASONS_AND_TIME.md) ·
 [Climate Model](design/CLIMATE_MODEL.md) ·
+[Hydrology](design/HYDROLOGY.md) ·
 [Geology & Materials](design/GEOLOGY_AND_MATERIALS.md) ·
 [Gameplay Systems](design/GAMEPLAY_SYSTEMS.md) ·
 [Volcanoes, Earthquakes & Hazards](design/VOLCANOES_AND_HAZARDS.md) ·

@@ -334,38 +334,71 @@ Plate layout + its full simulated history (§1.1–1.5, driven by
 `geologicalYears`), continent grouping, volcano/hotspot positions, equator
 offset (CLIMATE_MODEL), and the climate field parameters — all derived
 from seed + profile and written into the generated datapack before the
-world exists. Rivers/caves/detail stay density-noise driven at generation
-(they're local detail, not planetary structure).
+world exists. Rivers/lakes/watersheds/groundwater are precomputed drainage
+fields (HYDROLOGY.md); caves and fine detail stay density-noise driven at
+generation (local detail, not planetary structure).
 
-## 2. Rock strata (surface + underground)
+## 2. Geological composition: rocks, layers & formation processes
 
-Depth banding with noise-warped boundaries (folding), chosen by surface
-rules + Lithostitched density features. Bands are anchored **relative to
-the surface / sea level**, not stretched to the world's bottom: raising the
-vertical span (default bottom −752, top +1504) deepens the basement and
-extends deep-crust layers below the vanilla −64 floor without thickening
-the sedimentary belt. Cave/ore depth windows likewise stay anchored to
-surface/sea-level references:
+Rock distribution follows **geological history, not arbitrary biome-based
+placement**. The pre-creation simulation tracks, per raster column, the
+processes that made the rocks there — sedimentation (basin fill sequences
+from erosion products), burial pressure & geothermal temperature with
+depth, tectonic pressure (folding, §1.5), igneous intrusion/volcanism
+(§VOLCANOES_AND_HAZARDS), metamorphism where pressure×temperature rewrite
+an existing rock, and weathering at the surface (§3). The resulting
+**layer stack** per column (sequence of rock units with thicknesses) is
+what surface rules and density features sample at generation; depth bands
+stay anchored **relative to surface/sea level** (§2 intro below), so raising
+the vertical span deepens basement without stretching the sedimentary belt.
+
+Formation rules (applied during/after the tectonic integration):
+
+- **Sedimentation:** basins (rift, forearc/back-arc, passive margins,
+  foreland) accumulate layered fills — sandstone (clastic rivers/deltas/
+  deserts), shale/mudstone (quiet water), limestone (warm shallow marine
+  carbonate), conglomerate (alluvial fans at range fronts). Fill thickness
+  grows with basin subsidence over `geologicalYears`.
+- **Igneous:** oceanic crust & ridges = basalt (gabbro at depth, later);
+  arc roots & continental cores = granite plutons; volcanoes/dikes = flows
+  and intrusions (§VOLCANOES); obsidian at fresh flow margins (vanilla).
+- **Metamorphic:** by grade — low (slate from shale, marble from limestone
+  near intrusions/boundaries) → medium (schist) → high (gneiss in deep
+  roots/collision cores). Grade fields come from burial depth × tectonic
+  pressure × intrusion proximity in the simulation.
+- **Weathering:** surface profiles by climate (§3 soils; laterite,
+  bauxite enrichment ties into §4).
 
 ```
 y bands (warped by fold noise ±8 blocks, scaled by plate pressure):
   topsoil / sediment cap      climate-dependent (see §3)
   sedimentary belt            limestone, sandstone, shale   (lowlands, shallow seas, plains)
   basement                    granite, slate                (continental cores, deep crust)
-  oceanic crust               basalt, gabbro(blank: basalt only v1)  (under oceans, deep trenches)
+  oceanic crust               basalt, gabbro (later tiers)  (under oceans, deep trenches)
   metamorphic zones           marble (from limestone near plate heat/pressure),
-                              slate (from shale), gneiss (later)
+                              slate (from shale), gneiss/schist (later tiers)
 ```
 
-| Rock | Where | Why there | Notes |
-|---|---|---|---|
-| Limestone | sedimentary belt, warm shallow seas, plains | carbonate sediment | soft, easy mining; caves in limestone = big systems |
-| Marble | metamorphic zones adjacent to plate boundaries | limestone + heat/pressure | prestige building stone; polished variants |
-| Granite | basement, mountain roots | continental crust | hard; already vanilla — rebased underground |
-| Basalt | oceanic crust, volcanoes | mafic lava | vanilla block reused, new placement rules (gabbro deferred) |
-| Sandstone / Red sandstone | dry sedimentary areas | aeolian/fluvial | vanilla, climate-placed |
-| Shale | deep sedimentary basins | mudrock | splits easily; footing for clay/coal seams (later) |
-| Slate | metamorphic (from shale) | low-grade metamorphism | roofing/flat stone (later variants) |
+| Rock family | Processes → where | Blocks |
+|---|---|---|
+| Limestone | Warm shallow-marine sediment in basins | **Tier 1**: full family (Phase 1) |
+| Marble | Limestone + heat/pressure (contact/regional) | **Tier 1**: full family (Phase 1) |
+| Granite | Continental plutons, deep roots | vanilla, rebased underground |
+| Basalt | Oceanic crust, ridges, volcanoes | vanilla, new placement rules |
+| Sandstone / red sandstone | Fluvial/aeolian sediment | vanilla, process-placed |
+| Shale / mudstone | Quiet-water basin fill | Tier 2 (shale) |
+| Slate | Shale + low-grade metamorphism | Tier 2 |
+| Gabbro | Slow-cooled mafic intrusions, oceanic deep crust | Tier 2 |
+| Tuff / volcanic ash rock | Ash deposits near volcanoes | Tier 2 |
+| Conglomerate | Range-front alluvial fans | Tier 2 |
+| Gneiss, schist | Medium/high-grade metamorphism (roots, collisions) | Tier 3 |
+| Chalk | Deep marine carbonate (soft limestone variant) | Tier 3, maybe |
+| Peridotite | Mantle: deepest oceanic lithosphere, kimberlite/outcrops | Tier 3, rare |
+
+Custom blocks are added **wherever vanilla lacks a suitable material**
+(above), each with the §7 test: formation condition + use. Vanilla blocks
+(granite, basalt, obsidian, sandstone, andesite, deepslate, tuff…) keep
+their identity; WildHeart changes *where geology puts them*.
 
 **First content set (Phase 1): limestone + marble** — full block families
 (block, stairs, slab, polished, chiseled, bricks where sensible), lang,
@@ -382,18 +415,34 @@ Climate + parent-rock driven surface blocks, kept deliberately small:
   (temperate grassland) as farming-relevant blocks with crop-growth bonuses
   (GAMEPLAY_SYSTEMS). No soil block ships without a gameplay or building use.
 
-## 4. Ores & minerals (Phase 3 rebalance)
+## 4. Mineral & ore distribution (geology-dependent, never random/biome-based)
 
-Principles, not final numbers:
+Deposits form by **geological process**, which also determines their depth,
+concentration (grade fields in the raster) and accessibility. The raster
+carries per-process mineralisation fields (intrusion proximity, fault
+density, basin type, metamorphic grade, weathering intensity) built during
+the pre-creation simulation; ore features sample those fields, so a player
+can prospect by reading terrain/rocks (§6.4).
 
-- Ores move from uniform depth bands to **geology-anchored** generation:
-  coal in sedimentary basins, iron in banded basement/plate zones, copper
-  near basalt/volcanic, gold+emeralds deep near plate roots, diamonds only
-  in old cold basement cores.
-- Configurable "vanilla-like" preset restores vanilla distribution.
-- Implemented as `configured_feature` ore features with density/height
-  conditions via Lithostitched density features; biome-independent so they
-  work in every biome of the right geology.
+| Process | Deposits (examples) | Vanilla ores mapped there |
+|---|---|---|
+| Magmatic segregation (slow-cooling intrusions) | Chromite/PGE-style bodies in gabbro/peridotite intrusions | Iron (mafic intrusions), later custom |
+| Porphyry/intrusion-related | Copper–gold–molybdenum systems above arc plutons | Copper, gold (arc roots) |
+| Hydrothermal veins | Veins along faults, intrusion contacts, shear zones | Gold, copper, iron, lapis veins |
+| Skarn (contact metamorphic) | Replacement deposits where intrusions meet limestone | Iron, gold (limestone contacts — marble country!) |
+| Sedimentary basins | Coal seams (swamp fills), phosphate (later), evaporites in restricted marine basins (later) | Coal |
+| Banded iron / basement | Ancient iron formations in old continental cores | Iron (major) |
+| Metamorphic remobilisation | Gold in greenstone belts/shear zones, emerald in schist | Gold, emerald |
+| Weathering & surface enrichment | Bauxite (laterite), supergene copper enrichment, **placer** gold/iron in river gravels | Gold/iron placers in riverbeds |
+| Volcanic/hydrothermal fields | Sulfur, geothermal-related minerals near active systems | Later/custom |
+| Deep mantle pathways | Rare kimberlite pipes in ancient cold cores | Diamond (rare) |
+
+Vanilla diamond/emerald/redstone keep their rarity *kind* but move to the
+geologies above (diamond: deep cold basement/kimberlite; emerald: schist
+belts; redstone: hydrothermal/deep systems — final mapping tuned in playtests).
+"Vanilla-like" preset restores vanilla distribution. Implementation:
+`configured_feature` ore features gated by Lithostitched density features
+sampling the process fields; biome-independent within the right geology.
 
 ## 5. Caves
 

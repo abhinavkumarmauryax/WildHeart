@@ -3,6 +3,15 @@
 Status: design refinement (pre-implementation). Phase 4. This is the riskiest
 gameplay system, so its mechanics are pinned down here first.
 
+**Model boundary (confirmed): purely 2D.** There is **no 3D planetary
+simulation** — no axial tilt, no orbital mechanics, no rotating globe.
+Seasons and daylight are calculated **per location on the 2D world map**
+from latitude-like regional positioning (CLIMATE_MODEL §1), elevation,
+climate zone and coastal/continental character. The season *clock* is
+**globally synchronized** (one absolute-day counter for the whole world);
+its *effects* are regional — the same season brings snowfall to cold
+regions, rain to tropical regions, and mild conditions to warm coasts (§4).
+
 ## 1. Time model
 
 Vanilla keeps one integer: `dayTime` 0–23999 (0 = sunrise-ish 06:00, 6000 =

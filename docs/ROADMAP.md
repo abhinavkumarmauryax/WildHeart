@@ -58,6 +58,11 @@ button** on the Create World screen.
       continental/erosion/ridge fields modulated by plate fields,
       temperature & humidity fields, sea level, surface rules (geology +
       hydrology), tuned aquifers and cave densities
+- [ ] Precomputed climate/hydrology fields on the raster: prevailing-wind
+      moisture transport, orographic precipitation + rain shadows, ocean
+      gyre currents, drainage analysis (flow accumulation, watersheds,
+      lakes/wetlands, groundwater), glaciers — all sampled by worldgen
+      fields (HYDROLOGY.md, CLIMATE_MODEL §7)
 - [ ] Keep vanilla biome IDs; overhaul climate parameters via biome JSON +
       biome modifiers; TerraBlender placement so layout blends seamlessly
 - [ ] Lithostitched terrain injection for rock banding by depth/plate field

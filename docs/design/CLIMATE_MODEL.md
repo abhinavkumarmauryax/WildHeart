@@ -16,6 +16,9 @@ same formulas runs on the ≥100-tick sampling pass).
 | Continents / erosion / ridges | vanilla-style noise fields extended by plate field | biome's vanilla temperature/downfall |
 | Humidity | low-frequency noise + ocean/coast factor | biome downfall |
 | Temperature field | computed density function (see §3) | §3 formula in Java |
+| Precipitation / humidity transport | raster advection + orographic extraction (§7) | biome/season approximation |
+| Drainage, watersheds, water table | precomputed flow analysis (HYDROLOGY) | saved basin fields |
+| Ocean currents | precomputed gyre field (§7) | saved field |
 | Season | — (worldgen is season-independent) | SEASONS_AND_TIME.md |
 
 The world is finite (§1.1 of GEOLOGY_AND_MATERIALS), so latitude is
@@ -83,10 +86,44 @@ for frozen peaks/jagged peaks — WildHeart extends the pattern).
 
 ## 5. Hydrology tie-in
 
-Humidity field + erosion field drive river/lake density carving and the
-surface-rule choices for riverbeds/beaches (sand warm-dry, gravel cool-wet,
-clay temperate). Aquifer settings stay vanilla-tuned in v1; rock-specific
-caves come in GEOLOGY_AND_MATERIALS.md.
+Full treatment in [HYDROLOGY.md](HYDROLOGY.md): precipitation/runoff fields
+drive the precomputed drainage network (rivers, tributaries, lakes,
+wetlands, watersheds), groundwater/aquifers from geology, ocean
+circulation, and glaciers/snowmelt. Climate supplies the precipitation
+and evaporation fields; hydrology returns basin/water-table fields that
+feed surface rules, caves and later gameplay.
+
+## 7. Atmosphere: circulation, currents, derived climate
+
+Climate is **derived from interacting geographical/atmospheric systems**,
+never from fixed per-biome temperatures. On the finite 2D map, at
+precomputation (same raster pass as plates/hydrology):
+
+- **Circulation cells & prevailing winds** by latitude band (simplified
+  Hadley/Ferrel/Polar): trade easterlies in the tropics, westerlies in
+  mid-latitudes, polar easterlies near the edges; bands and the convergence
+  zone **shift seasonally** with the synchronized season clock
+  (SEASONS_AND_TIME) — the 2D stand-in for thermal equator migration.
+- **Pressure belts** (subtropical highs, subpolar lows) from the cells;
+  **monsoon reversal** on tropical coasts (seasonal wind flip where land/
+  sea heating contrast is strong).
+- **Moisture transport & precipitation:** humidity is advected from oceans
+  along prevailing winds over the raster; forced ascent over ranges
+  (**orographic precipitation**) extracts it — producing **rain shadows**
+  measured from the actual upwind barrier heights (plate ranges), then
+  from lakes/wetlands as secondary sources.
+- **Ocean currents:** wind-curl gyres on ocean cells (warm western
+  boundary, cold eastern boundary currents) feeding back as coastal
+  temperature/humidity modifiers — cold-current coasts stay arid/foggy,
+  warm-current coasts mild/wet.
+- **Climate zones** are *classified from the computed fields* (temperature
+  + precipitation + seasonality, Köppen-style) and mapped to biomes
+  (§4) — zones move if the player changes latitude span, currents fall
+  elsewhere, or ranges shift; long-term patterns are emergent, not painted.
+- **Storms/cyclones/extreme weather** (gameplay layer, later): tropical
+  cyclones seeded in warm-ocean gyre basins in the warm season, frontal
+  storms along subpolar lows, heatwaves/droughts from persistent pressure
+  anomalies — all sampled from these fields, none hard-coded to biome IDs.
 
 ## 6. Performance notes
 
