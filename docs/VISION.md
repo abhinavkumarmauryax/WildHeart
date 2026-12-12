@@ -70,7 +70,11 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    simulation (local detailed / regional simplified / global lightweight /
    inactive time-accumulated catch-up) implemented over hierarchical 2D
    grids and a staged, dependency-driven generation pipeline
-   ([WORLD_SIMULATION.md](design/WORLD_SIMULATION.md)). Plates carry realistic geological properties (continental/
+   ([WORLD_SIMULATION.md](design/WORLD_SIMULATION.md)). **Multiplayer and
+   dedicated servers are fully supported, server-authoritatively:**
+   weather, seasons, time and all environmental simulation run only on the
+   server from the shared saved state; clients receive throttled snapshots
+   and deltas and never calculate conflicting world states. Plates carry realistic geological properties (continental/
    oceanic crust, thickness and density, age, composition, elevation,
    movement direction/velocity) plus Minecraft-simulation traits, and those
    properties determine interactions and landforms. The resulting geological

@@ -138,6 +138,10 @@ only after terrain phases. Current focus is terrain/worldgen only.
 - [ ] Dynamic systems: river erosion/deposition, lake & groundwater
       levels, vegetation spread + succession, soil development/degradation,
       glacier advance/retreat + snowpack, wildlife populations/migration
+- [ ] Multiplayer/dedicated-server hardening: server-authoritative
+      simulation throughout, login snapshots + throttled deltas (calendar,
+      weather, hazards, per-player samples), radius-limited event
+      broadcasts, headless profile/datapack install path
 - [ ] Atmospheric/hydrological hazards emerging from the fields: floods/
       flash floods, droughts/heatwaves, tropical cyclones/severe storms,
       tornadoes, blizzards, wildfires (+ ecological aftermath)

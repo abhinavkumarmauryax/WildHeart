@@ -148,6 +148,45 @@ Sampling rule of thumb: **nothing scans the world per tick**. Per-player or
 per-chunk values are computed on intervals (≥ 20 ticks, typically 100),
 cached in maps/`SavedData`, and invalidated lazily.
 
+### 3.1 Multiplayer & dedicated servers (server-authoritative)
+
+WildHeart fully supports multiplayer and dedicated NeoForge servers.
+**The server is the only simulator** — clients never calculate world
+state independently:
+
+- **Authority:** calendar/season clock, weather, volcano pressure,
+  fault stress, hazard events, water levels, resource stocks, wildlife
+  populations and climate drift live in server `SavedData`/SERVER config
+  (WORLD_SIMULATION §3 tiers are all server-side; "local" means near
+  players *on the server*). Terrain chunks are generated server-side from
+  the saved plate/config data (the baked datapack + deterministic rebuild)
+  and sent as ordinary chunk packets — clients do not generate terrain.
+  Lithostitched/TerraBlender are therefore required on both sides so the
+  client and server agree on registries/biomes, while YACL is declared
+  client-only: a dedicated server needs no config-screen library and must
+  never class-load client code.
+- **Synchronisation (throttled, delta-first):** on login each client
+  receives one compact snapshot (calendar/season, weather state, active
+  hazard/volcano states, its own temperature/wind sample, synced settings).
+  Afterwards only changes flow: season/weather transitions, per-player
+  samples on interval/change, and event broadcasts radius-limited to
+  affected players (e.g. earthquake shake, eruption warnings nearby).
+  Full rasters/field data are **never sent** — clients need only vanilla
+  biome/chunk packets plus these small payloads (NeoForge custom payloads;
+  exact 26.3 registration API verified at implementation). Joining during
+  an ongoing eruption/storm gives the current state from the snapshot.
+- **Consistent behaviour:** one shared simulation state for all players;
+  regional differences (hemisphere season, altitude temperature) are
+  computed server-side per player/location and reflected identically for
+  anyone observing the same place. Client code is cosmetic only
+  (particles, shake, foliage colours, HUD) driven by synced snapshots.
+- **Dedicated-server workflow:** place the generated datapack (+ profile)
+  in the world folder and SERVER config before first start (headless; no
+  Create World screen exists there). Per-world settings remain the saved
+  snapshot (§4) — global server config edits affect new worlds only.
+  Server operators get the same profile export/import as clients
+  (CONFIG_AND_PRESETS §5) via files, documented for headless installs.
+
 ## 4. Customization: before creation first
 
 Three layers, in priority order:
