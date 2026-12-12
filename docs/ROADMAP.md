@@ -30,6 +30,9 @@ button** on the Create World screen.
 - [ ] World-settings snapshot: on world create, write profile +
       **generated worldgen datapack** into the new world; import gameplay
       settings into per-world `SavedData`
+- [ ] Preset selector (Vanilla-like, Earth-like, Tropical, Arid, Cold,
+      Tectonically Active, Extreme Earth, Performance; manual edit →
+      "Custom") + profile export/import for sharing seed+settings worlds
 - [ ] Advanced tab: per-plate property editor (crust fraction, thickness,
       density, age, composition, velocity…) over auto-generated plates;
       high-level controls stay on the main screen (continental % default

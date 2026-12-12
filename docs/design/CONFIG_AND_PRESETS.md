@@ -16,6 +16,33 @@ with that label, gameplay/client fully editable.
 
 ## 2. Presets (concrete defaults)
 
+Two layers: **utility presets** (Vanilla-like, Performance) and **scenario
+presets** (world character). A preset selector sits at the top of the
+customization screen; applying one fills every setting (with a confirm if
+manual edits would be lost). **Any manual edit flips the profile to
+"Custom"** (keeping the base preset name noted); every individual control
+below remains available regardless of preset — presets are starting points,
+never locks. Full manual customization covers world dimensions, geological
+history (`geologicalYears`), plate generation (method/settings/Advanced
+per-plate tab), climate, hydrology, ecosystems, simulation resolution,
+calendar and gameplay systems.
+
+Scenario presets (deltas from Earth-like; unlisted = Earth-like values):
+
+| Scenario | Key settings |
+|---|---|
+| **Earth-like** (default; = Realistic column below) | continental 35%, 1B years, maxLatitude 60°, activity Normal |
+| **Tropical** | temperature +6 °C base, humidity ×1.3, maxLatitude 35° (edges stay warm), continental 20% (archipelago seas), activity Normal |
+| **Arid** | humidity ×0.45, temperature +3 °C, precipitation scarce (rain shadows extreme), continental 45% |
+| **Cold / Ice Age** | temperature −8 °C base, maxLatitude 85°, glaciers extensive, continental 35%, activity Low |
+| **Tectonically Active** | activity High, plateSpeedAverage ×1.5, geologicalYears 10B, volcano density high, continental 35% |
+| **Extreme Earth** | the Extreme column below (4000 span, 10B years, amplitude 1.8) |
+
+Utility presets (full-column overrides): **Vanilla-like** (finite off,
+vanilla worldgen/climate, all gameplay systems off) and **Performance**
+(coarse resolutions, short vertical span, reduced densities — terrain
+systems on, cosmetic/gameplay systems minimised). The concrete matrix:
+
 | Setting | Vanilla-like | Realistic (default) | Extreme Earth | Performance |
 |---|---|---|---|---|
 | Finite world / world size | off (infinite vanilla) | 8000 | 8000 | 4000 |
@@ -152,7 +179,29 @@ plate table is frozen and saved with the world (GEOLOGY §1.5).
 5. Dedicated servers: same profile via server config file / generated
    datapack placed in the world folder before first start (documented).
 
-## 5. Validation
+## 5. Sharing & reproducibility (seed + saved settings)
+
+- **Seed determines the world:** seed + profile settings + `simVersion`
+  fully determine the initial geological, geographical, climatic and
+  ecological configuration (GEOLOGY §1.0). Same seed + same settings ⇒
+  same initial world, every machine; different seed ⇒ different planet.
+- **Saved with the world, independent of global settings:** the exact
+  generation settings are stored in the world's generated datapack
+  (`profile.json` + plate/sim data) and snapshotted into `SavedData`.
+  An existing world never consults later changes to global/client mod
+  settings — editing the global config affects only *new* worlds (and
+  purely client preferences). Caveat, documented in-world: a future mod
+  *version* that changes the simulation algorithm bumps `simVersion`;
+  the saved plate summary stays authoritative for gameplay, and any
+  terrain drift in ungenerated chunks behaves like a datapack change.
+- **Sharing:** the customization screen can **export the profile**
+  (seed + settings as portable JSON text/file) and **import** it
+  (validated against the same ranges as §6) — a shared world is
+  seed + profile, not seed alone. The exported profile is exactly what
+  the generated datapack stores, so a downloaded world can also be
+  inspected/recreated from its own folder.
+
+## 6. Validation
 
 Invalid datapack JSON must never brick a world: generation writes to a temp
 folder, validates by re-parsing, and only then enables it; failure falls

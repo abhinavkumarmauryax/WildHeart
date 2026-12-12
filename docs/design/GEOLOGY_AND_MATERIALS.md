@@ -29,6 +29,11 @@ parameters, hotspots — all derive deterministically from
   sim raster, so client and server build the identical planet.
 - Bumping `simVersion` (algorithm change) may change the planet for a given
   seed — that's a deliberate, documented migration, like a datapack change.
+- **Settings are saved with the world and outrank global mod settings:** the
+  exact profile used at creation lives in the world's generated datapack +
+  `SavedData` snapshot; later edits to global/client config never alter an
+  existing world (CONFIG_AND_PRESETS §5). Sharing a world = seed + exported
+  profile.
 
 ### 1.1 Plate layout generation (at Create time)
 
