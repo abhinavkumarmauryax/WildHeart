@@ -16,7 +16,7 @@ world is finite and every feature is Earth-like, its geography is
 ### 1.1 Plate layout generation (at Create time)
 
 From the world seed + settings, the client computes (deterministic RNG) the
-plates' **initial** layout at time −`tectonicYears`, then simulates their
+plates' **initial** layout at time −`geologicalYears`, then simulates their
 motion forward to the present day (§1.5) — the world's geography is the
 *outcome* of that history, not just the final plate positions:
 
@@ -53,7 +53,7 @@ Realistic geological traits (generated in Earth-like ranges):
 | Plate (lithosphere) age | Ma; oceanic density/thickness/depth grow with age (cooling lithosphere subsides & densifies) | seafloor depth, subduction polarity, arc behaviour |
 | Composition | felsic (granite/gneiss basement + sediments) vs mafic (basalt/gabbro) | rock strata, ores (§2) |
 | Basement elevation | derived from type/thickness/density/age (isostasy-flavoured) | continent vs ocean floor baseline |
-| Velocity | direction + speed (cm/yr, map-scaled in-sim) | boundary type & rates over `tectonicYears` |
+| Velocity | direction + speed (cm/yr, map-scaled in-sim) | boundary type & rates over `geologicalYears` |
 | Rigidity/strength | derived from age/thickness/composition | sharp ranges vs broad plateaus |
 
 Minecraft-specific simulation traits:
@@ -140,9 +140,17 @@ stops permanently** — no boundary migration, uplift or subsidence during
 gameplay, ever. All geological change is history by the time the player
 spawns.
 
-The customization menu has a **`tectonicYears` setting — years passed**
-(millions of years; proposed default **50 Ma**, range 0–500 Ma, to confirm).
-The pre-creation simulation integrates plate motion over that span:
+The customization menu has a **`geologicalYears` setting — Geological
+simulation time**, specified as a **numeric input in actual years**
+(supporting millions and billions; plain integers, optional `M`/`B`
+suffixes, stored as `long`) with a **slider from 0 to 10,000,000,000
+years** and **default 1,000,000,000 years (1 billion)**.
+The pre-creation simulation integrates plate motion over that span (step
+size scales with the span so the step count stays ≤ ~200 — cost is
+independent of the number of years; plate speeds are generated in real
+cm/yr ranges and converted at a fixed map scale, seeds may drift outside
+the finite square during integration and are clipped when rasterising,
+and deformation saturates at erosional equilibrium for very long spans):
 
 1. **Initialise** plates (seeds, type, velocity) at t = −years (§1.1).
 2. **Step forward** in bounded steps (step size scales so total steps ≤ ~200
@@ -163,13 +171,13 @@ The pre-creation simulation integrates plate motion over that span:
 4. **Freeze**: final plate positions, boundary types and accumulated fields
    are the world's permanent geography. There is no runtime tectonic tick.
 
-Effect of the setting (the "years passed" dial):
+Effect of the setting (the simulation-time dial):
 
-| tectonicYears | Resulting world character |
+| geologicalYears | Resulting world character |
 |---|---|
-| 0–5 Ma | Young planet: narrow jagged ranges, sharp fresh boundaries, dramatic volcanoes, raw crust, little erosion |
-| ~50 Ma (proposed default) | Mature: broad mountain belts along migrated boundaries, incised valleys, established trenches/rifts, worn plains |
-| 200–500 Ma | Ancient: ranges heavily eroded and widened (some decayed), deep sedimentary basins, mature continents (supercontinent assembly possible) |
+| 0–50,000,000 | Young planet: narrow jagged ranges, sharp fresh boundaries, dramatic volcanoes, raw crust, little erosion |
+| ~1,000,000,000 (default) | Mature equilibrium: broad mountain belts along migrated boundaries, incised valleys, established trenches/rifts, worn plains |
+| 5,000,000,000–10,000,000,000 | Saturated/ancient: ranges fully eroded to equilibrium profiles and widened (some decayed away), deep sedimentary basins, mature/supercontinent configurations |
 
 **Compact baking, deterministic rebuild:** the generated datapack embeds
 the simulation *inputs* (initial seeds, velocities, years, step/erosion
@@ -193,7 +201,7 @@ fields — existing chunks and the `SavedData` summary are unaffected.
 ### 1.6 What "calculate everything" covers at create time
 
 Plate layout + its full simulated history (§1.1–1.5, driven by
-`tectonicYears`), continent grouping, volcano/hotspot positions, equator
+`geologicalYears`), continent grouping, volcano/hotspot positions, equator
 offset (CLIMATE_MODEL), and the climate field parameters — all derived
 from seed + profile and written into the generated datapack before the
 world exists. Rivers/caves/detail stay density-noise driven at generation

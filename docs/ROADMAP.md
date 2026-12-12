@@ -44,7 +44,8 @@ button** on the Create World screen.
       4000, area-scaled) and embedded in the generated datapack; custom
       density functions (`wildheart:plate_elevation` / `plate_boundary`)
       sampling a cached raster O(1) — plates first integrated over
-      `tectonicYears` (menu "Years passed", default 50 Ma proposed) with
+      `geologicalYears` (actual years, numeric input + 0–10B slider,
+      default 1,000,000,000) with
       accumulated uplift/trench/rift/arc fields + erosion, then frozen
       permanently (no movement during gameplay); edge falloff to ocean; vanilla world
       border set to the chosen size on first load; vertical bounds

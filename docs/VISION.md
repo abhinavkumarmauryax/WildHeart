@@ -49,8 +49,10 @@ vanilla. WildHeart silently replaces how that world is generated and played:
 
 1. **Earth simulation** — oceans, continents, tectonics, geography, atmosphere,
    volcanism, caves, hydrology, and other natural systems. Tectonics are
-   simulated over a configurable span of geological time (`tectonicYears`,
-   millions of years — the "years passed" option in the customization menu)
+   simulated over a configurable span of geological time (`geologicalYears`,
+   a numeric input in **actual years** — millions/billions supported,
+   slider 0–10 billion, **default 1 billion years** — in the customization
+   menu)
    **before world creation**; plate movement then **stops permanently** —
    geography is fixed history once the world exists, never changing during
    gameplay. Plates carry realistic geological properties (continental/

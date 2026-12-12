@@ -20,7 +20,7 @@ with that label, gameplay/client fully editable.
 |---|---|---|---|---|
 | Finite world / world size | off (infinite vanilla) | 8000 | 8000 | 4000 |
 | Vertical bounds (lowest…highest Y) | vanilla (−64…320) | −752…1504 (span 2256) | −2000…2000 (span 4000) | −256…512 (span 768, proposed) |
-| Tectonic years passed (Ma, pre-creation simulation; frozen after) | n/a (vanilla) | 50 | 200 | 20 |
+| Geological years simulated (actual years; pre-creation only, frozen after) | n/a (vanilla) | 1,000,000,000 | 10,000,000,000 | 100,000,000 |
 | Continental crust % (oceanic = rest) | n/a (vanilla) | 35 | 35 | 35 |
 | Geological activity | n/a | Normal | High | Normal |
 | Terrain amplitude (mountain height ×) | 1.0 (vanilla fields) | 1.3 | 1.8 | 1.1 |
@@ -57,9 +57,13 @@ exclusive). Engine hard limits (26.3 `DimensionType`, verified): boundaries
 16-aligned, lowest ≥ −2032, upper ≤ 2032, span ≤ 4064 — UI limits stay
 inside them. UI shows derived total height + section count. Minimum span:
 engine allows 16; a playable minimum is proposed at 256 (TBD in planning) ·
-`terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `tectonicYears`
-(millions of years passed, menu label "Years passed") 0–500, default 50
-(proposed) — pre-creation only; plates frozen after creation ·
+`terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `geologicalYears`
+(**actual years**, menu label "Geological simulation time"): numeric input
+stored as `long`, plain integer years (optional `M`/`B` suffixes accepted),
+formatted display (e.g. `1,000,000,000 years (1.0 billion)`); **slider
+0–10,000,000,000**, **default 1,000,000,000** — pre-creation only; plates
+frozen after creation. Simulation steps are capped (~200) with step size
+scaling to the span, so cost is independent of the year count ·
 `continentalPercent` 0–100 (default **35**; oceanic = 100 − value, shown
 live; area-weighted target assigned by geological rules, GEOLOGY §1.1.2;
 extremes warned, not forbidden) · `continentClustering`

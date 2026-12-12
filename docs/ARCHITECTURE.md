@@ -94,8 +94,8 @@ world": planetary structure is decided up front, local noise adds detail
 during generation.
 
 **Tectonic time.** Before creation, plates are integrated over
-`tectonicYears` (millions of years, customization-menu setting; proposed
-default 50 Ma, range 0–500): boundaries migrate, uplift/trench/rift/volcanic
+`geologicalYears` (actual years, numeric input + 0–10 billion slider,
+default **1,000,000,000**): boundaries migrate, uplift/trench/rift/volcanic
 fields accumulate along their paths, and erosion wears ranges toward
 equilibrium (GEOLOGY_AND_MATERIALS §1.5). The generated datapack embeds the
 simulation inputs; the identical bounded simulation materialises the final
