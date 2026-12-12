@@ -158,7 +158,9 @@ state independently:
 
 - **Authority:** calendar/season clock, weather, volcano pressure,
   fault stress, hazard events, water levels, resource stocks, wildlife
-  populations and climate drift live in server `SavedData`/SERVER config
+  populations and climate drift live in server `SavedData`/SYNCED config
+  (26.3 `ModConfig.Type.SYNCED` — verified by spike; values readable only
+  from world-load time, per-world overridable via `<world>/syncedconfig/`)
   (WORLD_SIMULATION §3 tiers are all server-side; "local" means near
   players *on the server*). Terrain chunks are generated server-side from
   the saved plate/config data (the baked datapack + deterministic rebuild)
@@ -256,9 +258,11 @@ requirements, version ranges and side declarations:
    sample the *same* precomputed plate/boundary/fault fields — runtime
    shortcuts may not invent geography that contradicts the simulation.
 2. Noise budget: low-frequency fields are sampled at coarse cell sizes;
-   every added density node must be justified. Target: chunk-gen time within
-   ~10–20% of vanilla at the default preset, measured with
-   `runGameTestServer`/timings before features ship.
+   every added density node must be justified. (The earlier "~10–20% of
+   vanilla" chunk-gen target was **cancelled** by decision — the tall
+   default world is accepted to cost more; timings are still measured with
+   `runGameTestServer`/fixed-seed benchmarks and recorded per preset so
+   the trade-off stays visible and the Performance preset stays honest.)
 3. Runtime systems sample on intervals (see §3); no block scanning, no
    per-tick biome lookups for all entities.
 4. Features are datapack-configured (`configured`/`placed_feature`) so their

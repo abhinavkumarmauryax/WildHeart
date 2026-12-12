@@ -10,6 +10,13 @@ simulation — wind, hunger, temperature, seasons — is designed in
 extensive pre-creation configuration via a button **next to the world-type
 button** on the Create World screen.
 
+**v1 scope (confirmed, AUDIT F7):** finite world + plates/climate fields +
+terrain & hydrology geography (DEM-first) + first materials (limestone/
+marble tier) + config/presets/creation screen. Behaviour systems
+(hazards lifecycle, ecosystem behaviour, agriculture, hazards…) after v1.
+Entry spikes before Phase 2 build-out: P2 router-wrap biome latitude
+check, P3 create-screen datapack-timing hook (AUDIT Resolution).
+
 ## Phase 0 — Foundation ✅ / in progress
 - [x] NeoForge 26.3 MDK base (ModDevGradle, Java 25), build + server-load verified
 - [x] Vision / architecture / roadmap recorded (this folder)

@@ -21,7 +21,7 @@ stage that disagrees with earlier fields is a bug, by construction.
 | 5 | **Climate & atmosphere** | latitude/DEM/ocean → temperature, prevailing winds & pressure, moisture transport, orographic precip/rain shadows, ocean gyres, climate zones (CLIMATE_MODEL §7) |
 | 6 | **Soils & ecosystems** | climate + geology + hydrology → soil profiles/fertility, sediment deposits, ecoregions/ecotones, habitat suitability (ECOSYSTEMS_AND_SOILS) |
 | 7 | **Caves & underground** | rock stacks + water table + faults + volcanic fields → karst/fault/lava-tube systems, aquifers, speleothems (CAVES_AND_UNDERGROUND) |
-| 8 | **Finalise & save** | all fields → generated datapack (density/biome/feature parameters) + `SavedData` simulation state (plates, faults, volcanoes, basins, fields summary) retained for gameplay |
+| 8 | **Finalise & save** | all fields → generated datapack (density/biome/feature parameters) + `SavedData` simulation state retained for gameplay. **The `SavedData` profile is authoritative** (AUDIT F4): full generation profile + plate table + sim inputs live in the world folder's data; on level load the mod installs them into the density-function cache (marker functions read the installed profile), verifies/regenerates the datapack from it where the hook allows, and warns if the datapack folder is missing — loading the same world anywhere with the mod restores everything from the world's own saved data |
 
 Stages 1–6 run (or materialise from baked inputs) in the precomputation;
 stage 7's *fields* are precomputed, its block-level caves are density/

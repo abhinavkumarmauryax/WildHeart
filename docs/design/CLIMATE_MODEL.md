@@ -64,6 +64,15 @@ wildly.
   classification in §4. Vanilla biome IDs are kept; their JSON temperature
   values are set from the same formula so `getBaseTemperature()`-based
   vanilla checks (snow layers, ice, etc.) agree with WildHeart's fields.
+- **Latitude steering without a custom BiomeSource (verified pathway):**
+  in 26.3, `NoiseRouter.createClimateSampler()` feeds the router
+  `temperature`/`vegetation` density fields into the MultiNoise sampler.
+  Wrapping those router fields (Lithostitched `wrap_noise_router`) with
+  `add(wildheart:latitude_temperature)` — our own custom density function
+  of z (Lithostitched 2.0 removed its `axis` type) — shifts biome
+  placement by latitude while the vanilla MultiNoise source, TerraBlender
+  biomes and Lithostitched injectors (which accept arbitrary density
+  functions as parameters) all keep working. AUDIT F2 resolution.
 - Surface rules read the temperature field: snow cover above the 0 °C line,
   ice by climate, sand vs gravel vs clay by hydrology (GEOLOGY… §5).
 

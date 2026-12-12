@@ -274,7 +274,10 @@ size, configurable) using Chebyshev distance to the square border, so the
 world reads as a finite planet-island rather than a hard cut. The vanilla
 world border is set to the chosen size (centre 0,0) on first world load.
 Expanding the border later reveals ocean — the plates were calculated for
-the original size, and the docs/UI say so.
+the original size, and the docs/UI say so. **Spawn:** on first world load a
+deterministic land-seeking search (seeded spiral from the centre, inside
+the border, above sea level, non-ocean biome) sets the default spawn, so
+players always start on land (AUDIT F5); centre fallback if none found.
 
 ### 1.5 Tectonic simulation over geological time — then frozen
 

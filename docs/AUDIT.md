@@ -106,6 +106,61 @@ this decides what must be spiked or re-decided before implementation.
 5. **Async preview** computation for Advanced tab (background executor,
    cancellable, shows progress) — solves F8 cleanly.
 
+## Resolution (user decisions + spike results, Dec 2026)
+
+- **Spike 1 — datapack override ordering: PASS.** Temporary mod-jar
+  override of `minecraft:overworld` dimension type (−256…256) on a fresh
+  dedicated server produced chunks with **32 sections** (vs vanilla 24) —
+  mod data overrides vanilla datapack registries in 26.3 as designed.
+  (Spike file reverted after the test.)
+- **Spike 2 — create-flow datapack timing: PASS (static trace).** 26.3
+  `CreateWorldScreen` copies selected packs to a temp dir, bakes
+  registries in `onCreate()`, then copies the temp dir into the new
+  world's `datapacks/`. Our hook: mixin at `onCreate` head writes the
+  generated pack into the temp dir and replicates vanilla's own
+  datapack-selection reload (`WorldLoader.load(...).thenAcceptAsync(uiState::setSettings)`,
+  blocked via `managedBlock`) so baked registries include it, and the
+  copy carries it into the world for future loads.
+- **Spike 3 — synced config: PASS with renaming.** 26.3 `ModConfig.Type`
+  is `{LOCAL, CLIENT, SYNCED, STARTUP}` (no SERVER). SYNCED created
+  `config/wildheart-synced.toml` on a dedicated server, supports
+  per-world overrides in `<world>/syncedconfig/`, but values are only
+  available from world-load time (accessing them in common setup crashes
+  — recorded as a design rule). Client sync additionally uses our own
+  login-snapshot payload (`RegisterPayloadHandlersEvent` verified), so
+  nothing depends on config-sync semantics alone.
+- **F1:** user cancelled the 10–20% budget — default height cost accepted;
+  benchmarks still recorded (ARCHITECTURE §6.2 amended).
+- **F2:** resolved without a custom BiomeSource. 26.3
+  `NoiseRouter.createClimateSampler()` feeds router `temperature`/
+  `vegetation` into the MultiNoise sampler (verified in sources), so
+  Lithostitched `wrap_noise_router` adding our custom latitude/climate
+  density functions steers biome placement by latitude while keeping
+  TerraBlender + injectors (which accept arbitrary density parameters)
+  fully compatible. Note: Lithostitched 2.0 *removed* its `axis` density
+  type — latitude comes from our own density function. Phase-2 spike:
+  confirm wrap visibly shifts biomes by latitude in a test world.
+- **F3:** redesigned DEM-first (see HYDROLOGY §2): terrain samples the
+  precomputed DEM raster that drainage was computed on (priority-flood
+  conditioning + channel burning), detail noise damped near channels.
+- **F4:** all authoritative data lives in the world itself — profile +
+  plate table in `SavedData` (installed into the density cache on level
+  load; marker density functions read it), generated datapack carries
+  registry JSONs and is regenerated/verified from the saved profile;
+  residual limitation: dimension-height JSON still needs the datapack
+  file in the world folder (normal world copies include it) plus a
+  load-time warning if it's missing.
+- **F5:** land-seeking spawn implemented by design: first-load search
+  (seeded spiral inside the border, above sea level, non-ocean biome)
+  sets the default spawn; centre fallback.
+- **F6:** dismissed by user (thread-safe keyed cache is standard practice).
+- **F7:** v1 scope confirmed by user — finite world, plates/fields,
+  terrain+hydrology geography, climate fields, first materials
+  (limestone/marble tier), config/presets/creation screen; behaviour
+  systems (hazards lifecycle, ecosystems behaviour, agriculture…) after.
+- **F8/F9/F10:** accepted limitations (async preview, regional-daylight
+  approximation, API hosting decision deferred to Phase 8).
+
 ## Questions needing your decision
 
 - **Q1 (biome fork):** custom BiomeSource (exact latitude, loses

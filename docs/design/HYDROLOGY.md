@@ -41,11 +41,21 @@ On the coarse sim raster from final elevation + plate fields:
   drives aquifer wetness in caves (§GEOLOGY 5), spring lines where the
   water table daylights on valley sides, and well/cistern logic later.
 
-## 2. Rivers, lakes & terrain integration (worldgen)
+## 2. Rivers, lakes & terrain integration (worldgen) — DEM-first
 
-- Channels are **carved by the terrain density fields** (valley profiles
-  widened by accumulated uplift/erosion history), placed where the
-  drainage analysis puts them — rivers follow real flow paths downhill to
+**DEM-first principle (AUDIT F3 fix):** terrain generation samples the
+*precomputed DEM raster itself* (regional grid, bilinear) as its base
+elevation surface — the same raster drainage was computed on — instead of
+adding independent noise on a coarse base. The DEM is conditioned for
+hydrology before routing (priority-flood depression filling, channel
+burning along traced paths, lake level flats), so traced rivers and the
+generated surface cannot disagree. Local detail noise is added with
+amplitude **damped to near-zero inside channels/floodplains** (and scaled
+by slope), preserving flow directions while keeping banks organic.
+
+- Channels are therefore **carved into the DEM** (valley profiles widened
+  by accumulated uplift/erosion history), placed where the drainage
+  analysis puts them — rivers follow real flow paths downhill to
   lakes/ocean, with tributaries joining at order-consistent junctions.
 - Riverbed/levee/floodplain surface rules by climate + sediment supply
   (sand/gravel/clay; placers concentrate gold/iron here, GEOLOGY §4).
