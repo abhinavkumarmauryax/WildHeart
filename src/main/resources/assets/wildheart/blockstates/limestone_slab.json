@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "wildheart:block/limestone_slab"
+    },
+    "type=double": {
+      "model": "wildheart:block/limestone"
+    },
+    "type=top": {
+      "model": "wildheart:block/limestone_slab_top"
+    }
+  }
+}

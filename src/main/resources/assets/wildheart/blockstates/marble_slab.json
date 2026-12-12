@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "wildheart:block/marble_slab"
+    },
+    "type=double": {
+      "model": "wildheart:block/marble"
+    },
+    "type=top": {
+      "model": "wildheart:block/marble_slab_top"
+    }
+  }
+}

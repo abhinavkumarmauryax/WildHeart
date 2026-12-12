@@ -1,0 +1,13 @@
+{
+  "type": "lithostitched:wrap_noise_router",
+  "priority": 1000,
+  "dimension": "minecraft:overworld",
+  "target": "ridges",
+  "wrapper_function": {
+    "type": "minecraft:mul",
+    "left": 1.25,
+    "right": {
+      "type": "lithostitched:wrapped_marker"
+    }
+  }
+}

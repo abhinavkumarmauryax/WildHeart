@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "a  ",
+    "aa ",
+    "aaa"
+  ],
+  "key": {
+    "a": "wildheart:polished_limestone"
+  },
+  "result": {
+    "id": "wildheart:polished_limestone_stairs",
+    "count": 4
+  }
+}

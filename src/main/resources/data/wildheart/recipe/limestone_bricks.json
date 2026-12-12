@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "wildheart:polished_limestone",
+    "wildheart:polished_limestone",
+    "wildheart:polished_limestone",
+    "wildheart:polished_limestone"
+  ],
+  "result": {
+    "id": "wildheart:limestone_bricks",
+    "count": 4
+  }
+}

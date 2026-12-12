@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": "wildheart:polished_limestone"
+  },
+  "result": {
+    "id": "wildheart:polished_limestone_slab",
+    "count": 6
+  }
+}

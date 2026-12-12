@@ -40,7 +40,7 @@ authors="abhinavkumarmauryax"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-WildHeart — a Minecraft 26.3 mod by abhinavkumarmauryax.
+WildHeart — a finite-world Earth simulation for Minecraft 26.3, by abhinavkumarmauryax. Terrain, tectonics, climate, hydrology and ecosystems simulated inside the default Overworld.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -79,6 +79,29 @@ WildHeart — a Minecraft 26.3 mod by abhinavkumarmauryax.
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# WildHeart libraries (external mods, never bundled — docs/DEPENDENCIES.md)
+[[dependencies.${mod_id}]]
+    modId="lithostitched"
+    type="required"
+    versionRange="[2.0.8,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="terrablender"
+    type="required"
+    versionRange="[26.3.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="yet_another_config_lib_v3"
+    type="required"
+    reason="WildHeart customization screens (client-side)"
+    versionRange="[3.9.7,)"
+    ordering="NONE"
+    side="CLIENT"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't

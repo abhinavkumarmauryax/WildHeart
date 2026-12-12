@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs_inner",
+  "textures": {
+    "bottom": "wildheart:block/polished_limestone",
+    "side": "wildheart:block/polished_limestone",
+    "top": "wildheart:block/polished_limestone",
+    "particle": "wildheart:block/polished_limestone"
+  }
+}

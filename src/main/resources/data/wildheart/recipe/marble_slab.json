@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": "wildheart:marble"
+  },
+  "result": {
+    "id": "wildheart:marble_slab",
+    "count": 6
+  }
+}

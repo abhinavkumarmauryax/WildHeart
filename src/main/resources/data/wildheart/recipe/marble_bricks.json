@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "wildheart:polished_marble",
+    "wildheart:polished_marble",
+    "wildheart:polished_marble",
+    "wildheart:polished_marble"
+  ],
+  "result": {
+    "id": "wildheart:marble_bricks",
+    "count": 4
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "wildheart:block/marble",
+    "side": "wildheart:block/marble",
+    "top": "wildheart:block/marble",
+    "particle": "wildheart:block/marble"
+  }
+}

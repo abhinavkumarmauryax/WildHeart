@@ -27,7 +27,8 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    // Modrinth Maven — hosts the NeoForge 26.3 builds of WildHeart's libraries.
+    maven { url = "https://api.modrinth.com/maven" }
 }
 
 base {
@@ -111,6 +112,15 @@ configurations {
 }
 
 dependencies {
+    // WildHeart libraries (NeoForge 26.3, external runtime dependencies only —
+    // never bundled/shaded/jar-in-jar; see docs/DEPENDENCIES.md).
+    compileOnly "maven.modrinth:lithostitched:2.0.8-neoforge-26.3"
+    localRuntime "maven.modrinth:lithostitched:2.0.8-neoforge-26.3"
+    compileOnly "maven.modrinth:terrablender:26.3.0.0.9"
+    localRuntime "maven.modrinth:terrablender:26.3.0.0.9"
+    compileOnly "maven.modrinth:yacl:3.9.7+26.3-neoforge"
+    localRuntime "maven.modrinth:yacl:3.9.7+26.3-neoforge"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

@@ -1,0 +1,18 @@
+{
+  "type": "lithostitched:wrap_noise_router",
+  "priority": 1000,
+  "target": "temperature",
+  "wrapper_function": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "lithostitched:wrapped_marker"
+    },
+    "right": {
+      "type": "wildheart:latitude_temperature",
+      "half_size": 4000.0,
+      "equator_offset": 0.0,
+      "amplitude": 0.6
+    }
+  },
+  "dimension": "minecraft:overworld"
+}
