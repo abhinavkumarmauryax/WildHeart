@@ -1,5 +1,12 @@
 # WildHeart — Architecture
 
+Detailed subsystem designs live in [`docs/design/`](design/):
+[Seasons & Time](design/SEASONS_AND_TIME.md) ·
+[Climate Model](design/CLIMATE_MODEL.md) ·
+[Geology & Materials](design/GEOLOGY_AND_MATERIALS.md) ·
+[Gameplay Systems](design/GAMEPLAY_SYSTEMS.md) ·
+[Config & Presets](design/CONFIG_AND_PRESETS.md)
+
 ## 1. No new world type: modifying the default Overworld
 
 The player picks the vanilla **Default** world preset. WildHeart changes what

@@ -1,0 +1,89 @@
+# Design — Configuration Schema & Presets
+
+Status: design refinement (pre-implementation). Phase 1.
+
+## 1. Setting scopes
+
+| Scope | Storage | When it applies | Examples |
+|---|---|---|---|
+| **Pre-creation / worldgen** | profile at Create; baked into generated datapack in the new world | terrain already generated is never regenerated | sea level, terrain amplitude, plate activity, temperature scale, cave density |
+| **Per-world gameplay** | NeoForge SERVER config + `SavedData` snapshot | live, synced client↔server | seasons on/off, season length, temperature/hunger/wind effects |
+| **Client** | NeoForge CLIENT config | local only | HUD on/off, particles, foliage colours |
+
+The pre-creation screen edits all three scopes (worldgen ones are labelled
+"applies to new worlds"); the in-game screen shows worldgen values read-only
+with that label, gameplay/client fully editable.
+
+## 2. Presets (concrete defaults)
+
+| Setting | Vanilla-like | Realistic (default) | Extreme Earth | Performance |
+|---|---|---|---|---|
+| Terrain amplitude (mountain height ×) | 1.0 (vanilla fields) | 1.3 | 1.8 | 1.1 |
+| Plate activity (boundary boost) | off | on | on ×1.5 | on |
+| Sea level | 63 | 63 | 56 | 63 |
+| blocksPerDegree (latitude) | — (off) | 1000 | 600 | 1500 |
+| Temperature field | vanilla biome temps | §2 formula | formula, ±5 °C noise | formula, no extra noise |
+| Cave density multiplier | 1.0 | 1.15 | 1.4 | 0.85 |
+| Volcanoes | off | on, rare | on, frequent | on, rare |
+| Seasons enabled | off | on | on | on |
+| Season length (days) | — | 7 | 10 | 5 |
+| Day-length variation | off | on (table in SEASONS…) | stronger (±25%) | on |
+| Temperature effects | off | mild→realistic tier | realistic + damage sooner | mild only |
+| Wind | off | on (particles+arrows) | on + fire/snow drift | particles off, arrows on |
+| Hunger multiplier | 1.0 | ≤1.6× at extremes | ≤2.0× | ≤1.25× |
+| Seasonal foliage/crops | off | on | on | crops on, foliage off |
+
+Presets are starting points; every cell is an individual setting.
+
+## 3. Full setting schema (v1 target)
+
+**World (pre-creation, worldgen-baked)**
+`terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `seaLevel` 40–80 ·
+`latitudeScale` (blocksPerDegree) 250–4000 · `equatorMode` {seed, fixed-0} ·
+`temperatureScale` 0.5–1.5 · `humidityScale` 0.5–1.5 · `caveDensity`
+0.5–2.0 · `aquiferWetness` 0–1 · `volcanoDensity` 0–2 · `oreRichness`
+0.5–2.0 · `riverCarve` 0–1.5
+
+**Seasons & time (per-world)**
+`seasonsEnabled` bool · `seasonLengthDays` 3–30 · `dayLengthVariation` bool ·
+`summerDayFraction` 0.5–0.65 / `winterDayFraction` 0.3–0.5 ·
+`seasonTempAmplitude` 0–8 °C · `hemisphereFlip` bool (default on)
+
+**Gameplay (per-world)**
+`temperatureEffects` {off, mild, realistic} · `comfortLow/High` °C ·
+`windStrength` 0–2 · `windParticles` client bool · `hungerTempFactor`
+0–0.05/°C · `cropSeasonality` bool · `waterFreezing` bool
+
+**Client**
+`hudTemperature` bool · `hudWind` bool · `seasonalFoliage` bool ·
+`windParticles` bool · `particleDensity` {low, medium, high}
+
+**Performance (per-world, affects generation choices)**
+`densityBudget` {performance, balanced, quality} — gates extra density
+nodes/fields at datapack-generation time; `featureDensityScale` 0.5–1.5
+
+## 4. Pre-creation flow (detailed)
+
+1. Player opens Create World; **Customize WildHeart** button (client mixin)
+   opens the YACL screen seeded from the active preset/profile.
+2. *Done* returns to Create World (profile kept in memory + persisted to the
+   client profile file, so it is the default next time).
+3. On *Create New World*: before vanilla builds the level, WildHeart writes
+   `saves/<world>/datapacks/wildheart_generated/` containing parameterized
+   worldgen JSON (overworld noise settings, density functions, biome-source
+   parameters — all generated from the profile), enables it, and only then
+   lets creation proceed. The datapack is a normal world datapack: visible,
+   editable, deletable (with the usual "world was generated with X" caveat).
+4. On first server load, gameplay settings are imported into the world's
+   `SavedData` + SERVER config; if the generated datapack is missing, the mod
+   logs a clear warning and falls back to the shipped default preset
+   (worldgen already baked into existing chunks is unaffected either way).
+5. Dedicated servers: same profile via server config file / generated
+   datapack placed in the world folder before first start (documented).
+
+## 5. Validation
+
+Invalid datapack JSON must never brick a world: generation writes to a temp
+folder, validates by re-parsing, and only then enables it; failure falls
+back to the previous/default preset with a logged reason and an on-screen
+note in the customization UI.

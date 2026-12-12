@@ -9,7 +9,7 @@ default world and play. It is extremely customizable (starting with a
 customization screen before world creation), adds real-world materials missing
 from Minecraft (limestone, marble, …), and is built performance-first.
 
-Design docs: [Vision](docs/VISION.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+Design docs: [Vision](docs/VISION.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · subsystem designs in [docs/design/](docs/design/)
 
 Built on the official NeoForge MDK for 26.3 (ModDevGradle). The example block, item,
 creative tab, and config from the template are kept as a starting point — replace or
