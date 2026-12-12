@@ -40,14 +40,13 @@ keeps frozen/hot vanilla biomes sensible before the Phase-2 field exists.
   absoluteDayTime, period ~2–5 world days), base speed 0–8 m/s, gust factor
   `1 + 0.5×sin(...)`. Altitude exposure multiplier per player: plains 1.0,
   mountains 1.6, indoors/underground 0 (canSeeSky/height sample).
-- Effects in shipping order:
-  1. **Particles (client)** — drifting leaves/snow/dust aligned to wind;
-     capped counts, part of Performance preset.
-  2. **Arrow/projectile drift** — sampled wind vector added to projectile
-     velocity each tick (projectiles are few; cheap).
-  3. **Fire spread** — campfire/fire events check wind direction for bonus
-     spread rate (event-hook only).
-  4. Snow drift/ground snow (later, with vegetation pass).
+- Effects (full specification in [PHYSICS_FRAMEWORK.md](PHYSICS_FRAMEWORK.md) §3;
+  each individually toggleable/coefficient-tunable there): movement drag,
+  projectile/falling-object drift, fire & smoke behaviour, vegetation
+  sway/windthrow, wind erosion and sand transport, sailing assist, and
+  structural wind loading in extreme storms. Solar heating in §1 reads the
+  framework's `solarIrradiance` (CLIMATE_MODEL §9) instead of a private
+  sun model.
 - Wind feeds temperature `windChill` (§1) every sample.
 
 ## 3. Hunger & exhaustion

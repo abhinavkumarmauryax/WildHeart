@@ -134,6 +134,15 @@ per-season durations (default 7 each, Advanced override; year = sum) ·
 unless overridden) — finer = sharper fields, slower creation, more memory;
 UI previews cell counts + estimated memory (WORLD_SIMULATION §2)
 
+**Environmental physics framework (Core; global configurability)**
+Per-subsystem toggles (wind effects, solar/thermal, water pressure/flow,
+material/structural, erosion/transport), per-parameter coefficients with
+units/ranges (drag, erosion rates, attenuation, albedo/density tables…),
+accuracy mode {Simplified, Standard, Realistic}, per-subsystem resolution/
+update-interval scaling, and the interaction matrix (wind→fire, wind→
+erosion, solar→surface temperature, water→erosion, temperature→wind…)
+(PHYSICS_FRAMEWORK.md §2)
+
 **System modules (independent enable/disable; creation-locked ones labelled)**
 Toggles for: tectonics *(creation-locked)*, hydrology, climate/atmosphere,
 ecosystems, caves *(creation-locked fields)*, oceans/marine, agriculture,

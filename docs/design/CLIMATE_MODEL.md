@@ -156,6 +156,32 @@ a later cosmetic option).
 - Disabling the Sky module (client toggle) restores the vanilla sky
   exactly; server state is unaffected (ARCHITECTURE §8).
 
+## 9. Sunlight: intensity, colour & angle (calculated, not decorative)
+
+Solar input is a physical field computed from simulated time (calendar
+fraction + season), geographical location (latitude proxy, elevation),
+atmosphere (cloud cover, aerosol/ash, humidity — transmissivity) and
+seasonal variation (declination proxy of SEASONS_AND_TIME §2), exposed
+through the shared physics framework (`solarIrradiance`, PHYSICS §1):
+
+- **Intensity:** top-of-atmosphere geometry (sun elevation curve stretched
+  by the seasonal day fraction) × transmissivity. Drives surface energy
+  balance: ground temperature contribution (with albedo by surface
+  material — snow high, forest/water low), player/body heating (GAMEPLAY
+  §1 heatGain), and evaporation rates.
+- **Colour:** warm at low elevation (long atmospheric path), neutral at
+  noon, shifted by aerosols/ash — the same scattering model as §8 sky
+  colours, so light and sky always agree.
+- **Angle:** the sun's path follows the calendar mapping (seasonal
+  elevation curve is the 2D-model declination); per-location variation is
+  expressed through intensity/colour/attribute brightness (documented
+  approximation — Minecraft's sun disc is global per dimension).
+- **Photosynthesis:** plants integrate irradiance (PAR proxy) over the
+  day from this field — crop/wild growth rates (§AGRICULTURE) respond to
+  season, latitude, altitude, cloudiness and canopy shading, not just
+  vanilla light level. Visibility/fog effects share the aerosol terms
+  with §8.
+
 ## 6. Performance notes
 
 - Latitude is a linear function of z — the cheapest field in the pipeline.

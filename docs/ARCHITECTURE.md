@@ -309,7 +309,7 @@ defined interfaces (field providers in, fields/events out), not a monolith:
 
 | Module | Responsibility | Disable fallback |
 |---|---|---|
-| Core Simulation Engine | calendar/clock, multi-scale scheduler, determinism RNG streams, module registry, `SavedData` state | always on (the spine everything registers with) |
+| Core Simulation Engine | calendar/clock, multi-scale scheduler, determinism RNG streams, module registry, `SavedData` state, **shared environmental physics framework** (common wind/temperature/water/solar/material queries, PHYSICS_FRAMEWORK.md) | always on (the spine everything registers with); individual physics subsystems/coefficients themselves configurable/disableable |
 | Geological & Tectonic Engine | plates, boundaries, faults, crust/composition, ores *(creation-time; locked per world after creation)* | Vanilla-like preset: vanilla overworld untouched |
 | Terrain & Hydrology Engine | elevation fields, drainage, rivers/lakes, groundwater, glaciers, oceans | static water levels; vanilla-ish terrain detail only |
 | Climate & Atmosphere Engine | derived climate fields, weather, storms, sky state (§CLIMATE 7–8) | vanilla biome temperatures/weather sky |

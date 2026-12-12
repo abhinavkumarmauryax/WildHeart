@@ -141,6 +141,13 @@ only after terrain phases. Current focus is terrain/worldgen only.
 - [ ] Modularisation pass: module registry + interfaces, per-module
       enable/disable with safe fallbacks, deterministic RNG streams
       (seed + saved counters), full pause on world unload
+- [ ] Shared environmental physics framework: common cached queries
+      (wind, temperature, solar irradiance, moisture, water pressure,
+      material properties), configurable subsystems/coefficients/
+      resolutions/interactions/accuracy modes; sunlight model feeding
+      surface temperature, photosynthesis/growth and visibility;
+      wind physical effects (movement, projectiles, fire/smoke,
+      vegetation, erosion/sand, sailing, structural loading)
 - [ ] Sky system (client): scattering colours, typed moving clouds,
       star visibility by atmosphere/light pollution, haze/fog, dynamic
       illumination from synced atmosphere state
