@@ -53,7 +53,15 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    millions of years — the "years passed" option in the customization menu)
    **before world creation**; plate movement then **stops permanently** —
    geography is fixed history once the world exists, never changing during
-   gameplay.
+   gameplay. Plates carry realistic geological properties (continental/
+   oceanic crust, thickness and density, age, composition, elevation,
+   movement direction/velocity) plus Minecraft-simulation traits, and those
+   properties determine interactions and landforms. The resulting geological
+   configuration is **saved with the world**. Players control tectonics at
+   high level on the main customization screen (continental:oceanic ratio —
+   default **35:65** — distribution, activity, years passed) while WildHeart
+   calculates per-plate properties automatically; individual plates are
+   editable only under an **Advanced tab**, never on the main screen.
 2. **Independent world generation** — custom terrain, biomes, trees,
    geological composition, and world-generation rules (WildHeart's own rules,
    generated inside the default world — see constraint 1 below).

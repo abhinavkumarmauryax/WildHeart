@@ -30,13 +30,62 @@ motion forward to the present day (§1.5) — the world's geography is the
 
 - Plate seeds placed with minimum separation (poisson-style rejection) over
   the world square inset by a margin, so no plate is a sliver.
-- Per plate: **type** (continental ~35% / oceanic ~65%, Earth-like surface
-  ratio), **basement elevation** (continental high, oceanic low),
-  **velocity** (direction + speed), and a derived **"continent group"**
-  (neighbouring continental plates moving together form supercontinents).
+- Per plate: the full property set in §1.1.1, assigned automatically from the
+  high-level settings (crust ratio, clustering, activity — §1.1.2) unless
+  the player edits individual plates in the Advanced tab.
 - Full plate list is serialised into the generated datapack's density
   functions (see §1.3) — this is the "calculate everything before creating
   the world" step. Same seed + settings ⇒ identical planet, every load.
+
+#### 1.1.1 Plate properties (realistic traits + Minecraft-specific traits)
+
+Every plate carries the traits a real tectonic plate would, plus the
+extra traits the Minecraft simulation needs. These properties — not
+hand-set outcomes — determine interactions and landforms (§1.2).
+
+Realistic geological traits (generated in Earth-like ranges):
+
+| Trait | Meaning / range | Drives |
+|---|---|---|
+| Crust type & continental fraction | continental / oceanic / mixed, 0–1 fraction | basement elevation, composition, subduction behaviour |
+| Crust thickness | continental ~25–45 km, oceanic ~5–12 km | elevation, flexure, collision thickening |
+| Crust density | continental ~2.6–2.8 g/cm³ (felsic), oceanic ~2.9–3.3 (mafic) | buoyancy, which plate subducts |
+| Plate (lithosphere) age | Ma; oceanic density/thickness/depth grow with age (cooling lithosphere subsides & densifies) | seafloor depth, subduction polarity, arc behaviour |
+| Composition | felsic (granite/gneiss basement + sediments) vs mafic (basalt/gabbro) | rock strata, ores (§2) |
+| Basement elevation | derived from type/thickness/density/age (isostasy-flavoured) | continent vs ocean floor baseline |
+| Velocity | direction + speed (cm/yr, map-scaled in-sim) | boundary type & rates over `tectonicYears` |
+| Rigidity/strength | derived from age/thickness/composition | sharp ranges vs broad plateaus |
+
+Minecraft-specific simulation traits:
+
+| Trait | Use |
+|---|---|
+| Seed point, area, neighbour list | raster/boundary construction (§1.2–1.3) |
+| Continent group | continental neighbours moving together = supercontinents |
+| Erosion resistance | by composition — limestone/basalt provinces wear differently |
+| Volcanic potential | arc/hotspot likelihood per plate |
+| Sediment-basin potential | where sedimentary rock country (§2) accumulates |
+| Cave character factor | limestone systems vs granite systems (§5) |
+| Resource endowment | ore richness factor (§4) |
+
+Interaction rules fall out of the traits: old dense oceanic lithosphere
+subducts under continental crust (trench + volcanic arc + coastal range);
+young buoyant oceanic crust accretes/obducts instead (coastal ranges,
+basalt slices); oceanic–oceanic pairs subduct the older plate (island
+arcs); continental–continental pairs cannot subduct (collision plateau +
+high ranges). Divergent pairs always create new crust (ridge or rift by
+crust type), transform pairs a fault valley.
+
+#### 1.1.2 Crust-ratio assignment (35% continental by default)
+
+`continentalPercent` (customization menu, **default 35** — oceanic rest) is
+an **area-weighted** target, not a plate count. Assignment grows continents
+geologically rather than checkerboarding: continental seed plates are
+chosen, then grown through neighbours until cumulative continental area
+≈ target (clustering setting controls growth-vs-scatter, §CONFIG). Each
+plate's `continentalFraction` is then mostly near 0 or 1, with mixed
+plates at margins — as on Earth. Advanced-tab edits (§CONFIG) may override
+the result; the UI then shows the *effective* percentage.
 
 ### 1.2 Boundary classification & terrain effects
 
@@ -130,6 +179,16 @@ same code, ~512² sim grid with boundary-local updates) to materialise the
 final rasters, which are cached like §1.3. Same seed + settings ⇒ same
 planet on every machine, and creating the world is still where every
 decision is calculated and fixed.
+
+**Saved with the world.** The resulting geological configuration travels
+with the save in two forms: (1) the generated datapack itself lives in the
+world folder (`datapacks/wildheart_generated/`), carrying the plate table
+and simulation inputs; (2) on first load, the final plate summary (traits,
+neighbours, boundary classifications, volcano/arc locations) is persisted
+into the world's `SavedData`, so later gameplay features (volcanism,
+geology queries) can use it without recomputing neighbours. If a player
+deletes the datapack, ungenerated chunks fall back to default density
+fields — existing chunks and the `SavedData` summary are unaffected.
 
 ### 1.6 What "calculate everything" covers at create time
 

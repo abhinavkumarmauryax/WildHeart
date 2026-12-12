@@ -30,6 +30,10 @@ button** on the Create World screen.
 - [ ] World-settings snapshot: on world create, write profile +
       **generated worldgen datapack** into the new world; import gameplay
       settings into per-world `SavedData`
+- [ ] Advanced tab: per-plate property editor (crust fraction, thickness,
+      density, age, composition, velocity…) over auto-generated plates;
+      high-level controls stay on the main screen (continental % default
+      35, clustering, activity)
 - [ ] First real content: **limestone & marble** block sets
       (block, stairs, slab, polished/chiseled variants as appropriate),
       items, lang, models/textures, mining tags, creative tabs
