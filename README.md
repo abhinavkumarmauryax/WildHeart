@@ -1,5 +1,9 @@
 # WildHeart
 
+![WildHeart logo](logo.png)
+
+WildHeart is a finite-world Earth simulation for Minecraft custom tectonic plates, geology, climate, hydrology, ecosystems and seasons inside the default Overworld, fully customizable before you play.
+
 A Minecraft **26.3** mod for [NeoForge](https://neoforged.net/), by **abhinavkumarmauryax**.
 
 WildHeart simulates Earth's tectonic, geographic, atmospheric, volcanic, cave and
