@@ -18,6 +18,7 @@ with that label, gameplay/client fully editable.
 
 | Setting | Vanilla-like | Realistic (default) | Extreme Earth | Performance |
 |---|---|---|---|---|
+| Finite world / world size | off (infinite vanilla) | 8000 | 8000 | 4000 |
 | Terrain amplitude (mountain height ×) | 1.0 (vanilla fields) | 1.3 | 1.8 | 1.1 |
 | Plate activity (boundary boost) | off | on | on ×1.5 | on |
 | Sea level | 63 | 63 | 56 | 63 |
@@ -38,8 +39,13 @@ Presets are starting points; every cell is an individual setting.
 ## 3. Full setting schema (v1 target)
 
 **World (pre-creation, worldgen-baked)**
+`finiteWorld` bool · `worldBorderSize` **text input**, default **8000**,
+minimum **4000**, proposed maximum 16000 (validation: digits only, clamped
+with a warning; derived plate count `max(13, round(13×(size/4000)²))` shown
+read-only next to the field) · `edgeFalloff` 0.02–0.2 (fraction of size) ·
 `terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `seaLevel` 40–80 ·
-`latitudeScale` (blocksPerDegree) 250–4000 · `equatorMode` {seed, fixed-0} ·
+`maxLatitudeDeg` 30–85 (default 60; replaces blocksPerDegree — finite
+worlds normalise latitude, CLIMATE_MODEL §1) · `equatorMode` {seed, fixed-0} ·
 `temperatureScale` 0.5–1.5 · `humidityScale` 0.5–1.5 · `caveDensity`
 0.5–2.0 · `aquiferWetness` 0–1 · `volcanoDensity` 0–2 · `oreRichness`
 0.5–2.0 · `riverCarve` 0–1.5

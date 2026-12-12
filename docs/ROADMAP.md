@@ -24,7 +24,9 @@ button** on the Create World screen.
       climate/seasons, gameplay, performance groups + named presets
       (Vanilla-like / Realistic / Extreme / Performance)
 - [ ] YACL screens: Mods-menu config screen; pre-creation **Customize**
-      button on the Create World screen (client mixin)
+      button next to the world-type button (client mixin), incl. the
+      `worldBorderSize` text input (default 8000, min 4000) with live
+      derived plate-count preview
 - [ ] World-settings snapshot: on world create, write profile +
       **generated worldgen datapack** into the new world; import gameplay
       settings into per-world `SavedData`
@@ -33,10 +35,16 @@ button** on the Create World screen.
       items, lang, models/textures, mining tags, creative tabs
 
 ## Phase 2 — Default Overworld override (terrain & climate prototype)
+- [ ] Finite world first: `worldBorderSize` (text input, default 8000,
+      min 4000) → plate layout calculated at create time (min 13 plates at
+      4000, area-scaled) and embedded in the generated datapack; custom
+      density functions (`wildheart:plate_elevation` / `plate_boundary`)
+      sampling a cached raster O(1); edge falloff to ocean; vanilla world
+      border set to the chosen size on first load
 - [ ] Datagen override of `minecraft:overworld` noise settings: extended
-      continental/erosion/ridge fields + plate field, temperature & humidity
-      fields, sea level, surface rules (geology + hydrology), tuned aquifers
-      and cave densities
+      continental/erosion/ridge fields modulated by plate fields,
+      temperature & humidity fields, sea level, surface rules (geology +
+      hydrology), tuned aquifers and cave densities
 - [ ] Keep vanilla biome IDs; overhaul climate parameters via biome JSON +
       biome modifiers; TerraBlender placement so layout blends seamlessly
 - [ ] Lithostitched terrain injection for rock banding by depth/plate field

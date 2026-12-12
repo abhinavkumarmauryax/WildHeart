@@ -5,9 +5,14 @@ A Minecraft **26.3** mod for [NeoForge](https://neoforged.net/), by **abhinavkum
 WildHeart simulates Earth's tectonic, geographic, atmospheric, volcanic, cave and
 hydrological systems — plus seasons, wind, temperature and hunger — inside an
 ordinary vanilla world: **no new world type, no new dimension**, just create a
-default world and play. It is extremely customizable (starting with a
-customization screen before world creation), adds real-world materials missing
-from Minecraft (limestone, marble, …), and is built performance-first.
+default world and play. The world is **finite** (default 8000 blocks wide,
+minimum 4000) with its plate layout and geography **calculated before
+creation**, so realistic features are placed correctly from the first chunk.
+It is extremely customizable (starting with a customization screen before
+world creation), adds real-world materials missing from Minecraft
+(limestone, marble, …), and is built performance-first. Current development
+focus is terrain; gameplay systems (seasons, temperature, wind, hunger)
+come later.
 
 Design docs: [Vision](docs/VISION.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · subsystem designs in [docs/design/](docs/design/)
 

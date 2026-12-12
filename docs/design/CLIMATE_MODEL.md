@@ -18,12 +18,19 @@ same formulas runs on the ≥100-tick sampling pass).
 | Temperature field | computed density function (see §3) | §3 formula in Java |
 | Season | — (worldgen is season-independent) | SEASONS_AND_TIME.md |
 
-The equator is the line `z = equatorOffset`, where `equatorOffset` is a
-seed-derived value in `[-20000, 20000]` (config: fixed 0 / random per seed).
-North = `+z` side is arbitrary but consistent. Distance along `z` is treated
-as latitude: `latDeg = clamp((z - equatorOffset) / blocksPerDegree, -90, 90)`
-with `blocksPerDegree` default 1000 (so poles are ~90 000 blocks away —
-exploration-scale, configurable 250–4000).
+The world is finite (§1.1 of GEOLOGY_AND_MATERIALS), so latitude is
+**normalised to the world**: the equator is the line `z = equatorOffset`
+(seed-derived within ±10% of half the world size, or fixed 0), and
+
+```
+latDeg = clamp(((z − equatorOffset) / halfWorldSize) × maxLatitudeDeg, −90, 90)
+```
+
+with `maxLatitudeDeg` default **60** (range 30–85, configurable): the
+world's edges sit at ±60° latitude, so a default 8000 world spans
+equator-to-temperate/polar-edge climates across its height, and
+`blocksPerDegree = halfWorldSize / maxLatitudeDeg` is derived, never set
+directly. Hemisphere (season flip) is the sign of `latDeg`.
 
 ## 2. Temperature formula (shared)
 

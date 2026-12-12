@@ -2,26 +2,88 @@
 
 Status: design refinement (pre-implementation). Phases 2, 3, 6.
 
-## 1. Plate field
+## 1. Finite world & explicit plates (precomputed)
 
-Tectonic character comes from ridged low-frequency noise (the **plate
-field**), folded into the terrain pipeline alongside vanilla's
-continentalness/erosion/peaks-and-valleys:
+The world is **finite**: a square of `worldBorderSize` blocks (default 8000,
+minimum 4000; centre 0,0), enforced by the vanilla world border. Because the
+world is finite and every feature is Earth-like, its geography is
+**calculated before creation** instead of being improvised from noise:
 
-- **Near plate boundaries** (plate field crosses its zero band): terrain
-  amplitude boosted → mountain ranges; some boundary segments flagged
-  *convergent* (high, steep) vs *divergent* (rift valleys) by a second
-  low-frequency sign field.
-- **Volcanic arcs**: volcano cones sit at a fixed offset from convergent
-  boundaries (subduction-like) and at rare "hotspot" points (plate field
-  local maxima). Phase 6 adds eruption events there.
-- **Implementation**: pure density functions — a ridged-noise plate field
-  multiplied into peaks/valleys splines. No per-column Java. One extra
-  low-frequency noise octave is the whole worldgen cost (budget-checked in
-  Phase 2, ARCHITECTURE §6).
+### 1.1 Plate layout generation (at Create time)
 
-Deterministic from world seed: the same seed always yields the same plate
-layout; `equatorOffset` (CLIMATE_MODEL) is derived from the same seed.
+From the world seed + settings, the client computes (deterministic RNG):
+
+- `plateCount = max(13, round(13 × (worldSize / 4000)²))` — plate *density*
+  stays constant, so plates keep a realistic characteristic size (~1250
+  blocks across) at any world size:
+
+  | World size | 4000 | 8000 (default) | 12000 | 16000 (proposed max) |
+  |---|---|---|---|---|
+  | Plates | 13 | 52 | 117 | 208 |
+
+- Plate seeds placed with minimum separation (poisson-style rejection) over
+  the world square inset by a margin, so no plate is a sliver.
+- Per plate: **type** (continental ~35% / oceanic ~65%, Earth-like surface
+  ratio), **basement elevation** (continental high, oceanic low),
+  **velocity** (direction + speed), and a derived **"continent group"**
+  (neighbouring continental plates moving together form supercontinents).
+- Full plate list is serialised into the generated datapack's density
+  functions (see §1.3) — this is the "calculate everything before creating
+  the world" step. Same seed + settings ⇒ identical planet, every load.
+
+### 1.2 Boundary classification & terrain effects
+
+From the seed points, a raster (≤1024×1024 cells over the world; cell =
+`ceil(worldSize/1024)` blocks) is built once per world load and cached:
+
+- nearest plate (Voronoi), second-nearest distance ⇒ **boundary proximity**
+  (`(d2 − d1)` is ~0 exactly on a boundary),
+- per boundary cell, **boundary type** from the two plates' relative
+  velocity across the border: *convergent*, *divergent*, or *transform*,
+  plus which side is oceanic/continental.
+
+Terrain reads these fields (custom density functions, §1.3):
+
+| Setting | Effect |
+|---|---|
+| Continental plate interior | high base elevation, granite basement, wide plains/mountains by erosion noise |
+| Oceanic plate interior | deep ocean floor, basalt crust |
+| Convergent oceanic→continental | coastal mountain range at boundary, **volcanic arc** offset onto the overriding plate, trench on the oceanic side |
+| Convergent continental↔continental | broad high ranges/plateau (Himalaya-like) |
+| Divergent | rift valley (depression) with basalt rift hills |
+| Transform | straight fault valley + offset ridges |
+| Hotspots (few per world) | isolated volcano cone/island, independent of plates |
+
+### 1.3 How generation samples it (performance)
+
+- Custom NeoForge-registered **density function types** in Java
+  (`wildheart:plate_elevation`, `wildheart:plate_boundary`, …) whose codec
+  parameters **are the precomputed plate list + world size** from the
+  generated datapack. Instances build the §1.2 raster once (static cache
+  keyed by the plate data) and then answer every sample with an O(1) cell
+  lookup (+ optional bilinear interpolation). Outside the finite extent the
+  fields return deep-ocean defaults, so flying past the border is safe.
+- Vanilla/Lithostitched noise fields (erosion, ridges detail, caves) are
+  then *modulated* by the plate fields — plates decide the planet, noise
+  adds the detail. This replaces the earlier "ridged-noise plate field"
+  idea: plates are now explicit objects, exactly as a simulation needs.
+
+### 1.4 Edges of the finite world
+
+Elevation tapers to deep ocean across an edge margin (default ~8% of world
+size, configurable) using Chebyshev distance to the square border, so the
+world reads as a finite planet-island rather than a hard cut. The vanilla
+world border is set to the chosen size (centre 0,0) on first world load.
+Expanding the border later reveals ocean — the plates were calculated for
+the original size, and the docs/UI say so.
+
+### 1.5 What "calculate everything" covers at create time
+
+Plate layout + boundary types (§1.1–1.2), continent grouping, volcano/
+hotspot positions, equator offset (CLIMATE_MODEL), and the climate field
+parameters — all derived from seed + profile and written into the generated
+datapack before the world exists. Rivers/caves/detail stay density-noise
+driven at generation (they're local detail, not planetary structure).
 
 ## 2. Rock strata (surface + underground)
 

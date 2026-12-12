@@ -43,7 +43,7 @@ Worldgen climate/terrain fields (all seed-derived, low-frequency first):
 
 | Field | Source | Drives |
 |---|---|---|
-| Plate field | very-low-frequency noise ridges | mountain ranges, volcano lines, earthquake zones (later) |
+| Explicit plates | precomputed Voronoi plate layout (finite world, §2.1) | continents/oceans, mountain ranges, volcano arcs, rifts, faults |
 | Continentalness | vanilla-like, extended | oceans vs land, shelf/beach |
 | Erosion | vanilla-like | plains vs hills, river carving |
 | Ridge / peaks | vanilla-like + plate field | mountains, volcanoes |
@@ -61,6 +61,21 @@ Worldgen climate/terrain fields (all seed-derived, low-frequency first):
   aquifer settings, beach/riverbed surface rules.
 - **Volcanoes** — cone landforms where plate ridges intersect "hotspot"
   noise, built from density + a placed feature for crater/vent/lava.
+
+### 2.1 Finite world & precomputation
+
+The world is finite (`worldBorderSize`, default 8000, min 4000). At Create
+time the client calculates the full plate layout from seed + profile
+(GEOLOGY_AND_MATERIALS §1: `plates = max(13, round(13 × (size/4000)²))`)
+and embeds it in the generated datapack; custom density-function types then
+sample a cached raster of plate/boundary fields in O(1) per sample.
+Elevation tapers to ocean at the edges, and the vanilla world border is set
+to the chosen size on first load. Plates are explicit simulated objects
+(type, velocity, neighbours) — neighbouring plates classify each boundary
+as convergent/divergent/transform, which drives ranges, arcs, rifts and
+faults. This is the core of "calculate everything before creating the
+world": planetary structure is decided up front, local noise adds detail
+during generation.
 
 ## 3. Gameplay systems (runtime)
 
@@ -108,6 +123,10 @@ Three layers, in priority order:
      world's `datapacks/` folder before the world is created**, so the
      parameterized worldgen JSON is active for generation. This is the only
      reliable way datapack-driven worldgen can honour pre-creation choices.
+     The finite-world plate layout is calculated here too (§2.1): the
+     `worldBorderSize` text field (default 8000, min 4000) plus seed produce
+     the plate list embedded in the datapack, and the UI shows the derived
+     plate count live.
 2. **Mods-menu config screen** (YACL via NeoForge `IConfigScreenFactory`) —
    same screen, for browsing defaults / client preferences.
 3. **Per-world config file** (`wildhearts-common.toml` via NeoForge

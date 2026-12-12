@@ -60,6 +60,15 @@ vanilla. WildHeart silently replaces how that world is generated and played:
 5. **Customization** — extensive pre-world-creation configuration through a
    customization button placed **next to the world-type button** on the
    Create World screen.
+6. **Finite world, calculated up front.** The world is finite (its size is the
+   world border). Because WildHeart simulates real-world features, everything
+   — plate layout, continents, climate fields, volcano positions — is
+   **calculated before the world is created** and baked into that world's
+   generated datapack, rather than improvised chunk-by-chunk from noise
+   alone. The customization screen has a **text input for world size**:
+   default **8000**, minimum **4000** (blocks wide). Plate count scales with
+   world area from a minimum of **13 plates at 4000** wide (see
+   [GEOLOGY_AND_MATERIALS.md](design/GEOLOGY_AND_MATERIALS.md)).
 
 ## Hard constraints
 
@@ -75,6 +84,11 @@ vanilla. WildHeart silently replaces how that world is generated and played:
 4. **Terrain first.** Gameplay simulation (wind, hunger, temperature, seasons)
    is deferred until terrain/worldgen is in place; designing it now, building
    it later.
+5. **Finite & precomputed.** A WildHeart world has a fixed size (world border,
+   default 8000, min 4000). Its plate layout and derived fields are fully
+   calculated at creation time from the seed + settings and stored in that
+   world's generated datapack; generation then samples precomputed fields
+   instead of inventing geography on the fly.
 4. **Realistic, not Earth.** Systems are Earth-*like* (physics/geology/climate
    inspired), tuned for Minecraft scale and fun, never a 1:1 Earth map.
 
