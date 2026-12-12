@@ -89,9 +89,17 @@ only after terrain phases. Current focus is terrain/worldgen only.
 - [ ] Per-player temperature + wind systems (sampled, cached), HUD feedback,
       hunger/exhaustion modifiers
 
-## Phase 5 — Biomes & vegetation overhaul
-- [ ] Climate-true trees/plants per biome, seasonal leaf colours affecting
-      block colours on client, dead/snowy seasonal variants
+## Phase 5 — Biomes, ecosystems & vegetation overhaul
+- [ ] Ecoregion classification from climate+soil+geology+hydrology fields
+      (vanilla biome IDs kept where they match), ecotone transition zones
+      with mixed vegetation, soil horizon profiles/fertility/drainage,
+      sediment transport → floodplains/deltas/coastal deposition fields
+- [ ] Climate-true trees/plants per ecoregion (native species pools by
+      soil/moisture), habitat-suitability spawn tables, seasonal leaf
+      colours affecting block colours on client, dead/snowy variants
+- [ ] Behaviour layer: plant growth/reproduction by field conditions,
+      wildlife populations/migration sampled from habitat fields,
+      ecological succession on disturbed ground via surface-age field
 - [ ] Rivers/lakes/beaches refinement, cave-biome character by rock type
 
 ## Phase 6 — Volcanoes, earthquakes & secondary hazards

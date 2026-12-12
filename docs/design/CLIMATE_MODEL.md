@@ -18,6 +18,7 @@ same formulas runs on the ≥100-tick sampling pass).
 | Temperature field | computed density function (see §3) | §3 formula in Java |
 | Precipitation / humidity transport | raster advection + orographic extraction (§7) | biome/season approximation |
 | Drainage, watersheds, water table | precomputed flow analysis (HYDROLOGY) | saved basin fields |
+| Ecoregion, soil profile/fertility, sediment deposits | raster classification from climate+geology+hydrology (ECOSYSTEMS_AND_SOILS) | saved fields |
 | Ocean currents | precomputed gyre field (§7) | saved field |
 | Season | — (worldgen is season-independent) | SEASONS_AND_TIME.md |
 

@@ -407,7 +407,9 @@ cement is *later*, not v1). Everything generated via datagen.
 
 ## 3. Soils (surface cap, Phase 3)
 
-Climate + parent-rock driven surface blocks, kept deliberately small:
+Full soil-profile/horizon, fertility, erosion–sediment and ecosystem model:
+[ECOSYSTEMS_AND_SOILS.md](ECOSYSTEMS_AND_SOILS.md) §1. Summary — climate +
+parent-rock driven surface blocks, kept deliberately small:
 
 - grass-topped variants are handled by biome surface rules (vanilla grass
   blocks stay); WildHeart adds diggable **topsoil** under grass in temperate
