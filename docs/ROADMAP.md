@@ -23,7 +23,8 @@ button** on the Create World screen.
 - [ ] `config/` — full `ModConfigSpec` (`wildhearts-common.toml`): world,
       climate/seasons, gameplay, performance groups + named presets
       (Vanilla-like / Realistic / Extreme / Performance)
-- [ ] YACL screens: Mods-menu config screen; pre-creation **Customize**
+- [ ] YACL screens in the nine-category structure (Basic…Advanced,
+      CONFIG §2.1): Mods-menu config screen; pre-creation **Customize**
       button next to the world-type button (client mixin), incl. the
       `worldBorderSize` text input (default 8000, min 4000) with live
       derived plate-count preview
@@ -162,7 +163,12 @@ only after terrain phases. Current focus is terrain/worldgen only.
       flash floods, droughts/heatwaves, tropical cyclones/severe storms,
       tornadoes, blizzards, wildfires (+ ecological aftermath)
 
-## Phase 8 — Polish, presets, compatibility
+## Phase 8 — Addon API, polish, presets, compatibility
+- [ ] Addon API v1: public `api` surface (materials/species data schemas,
+      field/physics providers, worldgen/stage contributions, progression
+      hooks), semantic versioning + compatibility ranges, defensive
+      wrappers, developer docs + in-repo example addon built in CI against
+      the public API only (ADDON_API.md)
 - [ ] Preset tuning passes with timings on low-end targets
 - [ ] Datapack/mod compatibility pass (structures, biome tags, other mods'
       biomes via TerraBlender/Lithostitched hooks)

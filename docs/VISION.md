@@ -149,7 +149,15 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    cost. Budgets and rules are defined in [ARCHITECTURE.md](ARCHITECTURE.md).
 3. **Customizable before creation.** The pre-creation customization screen is
    the primary configuration surface — not buried config files. Its button
-   sits **next to the world-type button** on the Create World screen.
+   sits **next to the world-type button** on the Create World screen,
+   organised into nine categories — Basic, Geology, Geography, Climate,
+   Ecology, Physics, Gameplay, Simulation, Advanced — with detailed
+   subcategories and per-object controls wherever needed
+   (CONFIG_AND_PRESETS §2.1). Other mods extend WildHeart through an
+   official **Addon API** (custom materials, species/ecosystems, physics
+   and world-generation contributions, machines/progression hooks,
+   alternative algorithms) under documented stability/versioning rules,
+   keeping the core independent (ADDON_API.md).
 4. **Terrain first.** Gameplay simulation (wind, hunger, temperature, seasons)
    is deferred until terrain/worldgen is in place; designing it now, building
    it later.

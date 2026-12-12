@@ -10,6 +10,7 @@ Detailed subsystem designs live in [`docs/design/`](design/):
 [Oceans & Marine](design/OCEANS_AND_MARINE.md) ·
 [Agriculture](design/AGRICULTURE.md) ·
 [Player Interaction](design/PLAYER_INTERACTION.md) ·
+[Addon API](design/ADDON_API.md) ·
 [Geology & Materials](design/GEOLOGY_AND_MATERIALS.md) ·
 [Gameplay Systems](design/GAMEPLAY_SYSTEMS.md) ·
 [Volcanoes, Earthquakes & Hazards](design/VOLCANOES_AND_HAZARDS.md) ·
@@ -329,3 +330,10 @@ WildHeart geography). Creation-time modules lock at world creation (their
 toggle is a pre-creation setting, labelled as such); runtime modules toggle
 live. This modularity is also the development/testing unit: modules ship
 and benchmark independently.
+
+**Addon extension points:** other mods extend WildHeart through the public
+Addon API (ADDON_API.md) — material/species definitions, physics/field
+providers, worldgen components, pipeline-stage contributions, progression
+hooks — behind defensive wrappers and API version ranges. Core modules
+expose fields/events only; addons never reach internals, and their
+parameters join the nine-category customization interface.

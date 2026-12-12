@@ -14,6 +14,27 @@ The pre-creation screen edits all three scopes (worldgen ones are labelled
 "applies to new worlds"); the in-game screen shows worldgen values read-only
 with that label, gameplay/client fully editable.
 
+### 2.1 Interface structure (nine categories)
+
+The customization screen (pre-creation button **next to the world-type
+button**, and the same screen from the Mods menu) is organised into nine
+categories, with subcategories and Advanced controls inside each:
+
+| # | Category | Contents |
+|---|---|---|
+| 1 | **Basic** | presets selector, world seed (mirrors/syncs the Create World seed field), world size + boundaries (finite toggle, border size, vertical bounds) |
+| 2 | **Geology** | tectonics (method, years, crust ratio, activity, speeds), geological history, rocks/materials, minerals/ores, caves |
+| 3 | **Geography** | terrain & elevation, coastlines, hydrology (rivers/lakes/groundwater settings) |
+| 4 | **Climate** | atmosphere & weather, seasons & calendar, sunlight/sky |
+| 5 | **Ecology** | biomes/ecoregions, vegetation, wildlife, soil, oceans/marine |
+| 6 | **Physics** | water, wind, fire, materials, structural physics (interactions/coefficients) |
+| 7 | **Gameplay** | survival (temperature/hunger), agriculture, progression, civilizations |
+| 8 | **Simulation** | grid resolutions, update frequencies, performance mode/budgets, time (calendar rates) |
+| 9 | **Advanced** | individual objects (plates §3.1, rivers/basins, regions, species, deposits), algorithms (alternative implementations), dependencies status (libraries/addons + versions), experimental controls |
+
+Creation-locked settings are badged "new worlds only" wherever they appear
+(in-game screen shows them read-only).
+
 ## 2. Presets (concrete defaults)
 
 Two layers: **utility presets** (Vanilla-like, Performance) and **scenario
@@ -155,7 +176,7 @@ degrades dependents to fallbacks, never breaks the world
 `densityBudget` {performance, balanced, quality} — gates extra density
 nodes/fields at datapack-generation time; `featureDensityScale` 0.5–1.5
 
-### 3.1 Advanced tab — per-plate editing (pre-creation only)
+### 3.1 Advanced category (9) — per-plate editing (pre-creation only)
 
 The main customization screen stays high-level (ratio, distribution,
 activity, years). An **Advanced tab** in the same screen exposes every
