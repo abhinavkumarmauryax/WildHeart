@@ -19,6 +19,7 @@ with that label, gameplay/client fully editable.
 | Setting | Vanilla-like | Realistic (default) | Extreme Earth | Performance |
 |---|---|---|---|---|
 | Finite world / world size | off (infinite vanilla) | 8000 | 8000 | 4000 |
+| Vertical bounds (lowest…highest Y) | vanilla (−64…320) | −752…1504 (span 2256) | −2000…2000 (span 4000) | −256…512 (span 768, proposed) |
 | Terrain amplitude (mountain height ×) | 1.0 (vanilla fields) | 1.3 | 1.8 | 1.1 |
 | Plate activity (boundary boost) | off | on | on ×1.5 | on |
 | Sea level | 63 | 63 | 56 | 63 |
@@ -45,6 +46,14 @@ square world on both axes** (vanilla world border X/Z extent, 1:1; 8000 ⇒
 8000×8000, x/z ∈ [−4000, 4000]) (validation: digits only, clamped with a
 warning; derived plate count `max(13, round(13×(size/4000)²))` shown
 read-only next to the field) · `edgeFalloff` 0.02–0.2 (fraction of size) ·
+`lowestY` / `highestY` **independent inputs**, entered defaults **−750 /
+1500**, permitted lowest **−2000**, highest **+2000**, max span **4000**;
+both auto-rounded to the nearest 16 (`round(v/16)×16`) — effective defaults
+**−752 / +1504**, span 2256, highest usable block 1503 (upper boundary
+exclusive). Engine hard limits (26.3 `DimensionType`, verified): boundaries
+16-aligned, lowest ≥ −2032, upper ≤ 2032, span ≤ 4064 — UI limits stay
+inside them. UI shows derived total height + section count. Minimum span:
+engine allows 16; a playable minimum is proposed at 256 (TBD in planning) ·
 `terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `seaLevel` 40–80 ·
 `maxLatitudeDeg` 30–85 (default 60; replaces blocksPerDegree — finite
 worlds normalise latitude, CLIMATE_MODEL §1) · `equatorMode` {seed, fixed-0} ·

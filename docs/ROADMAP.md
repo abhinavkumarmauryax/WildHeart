@@ -40,7 +40,11 @@ button** on the Create World screen.
       4000, area-scaled) and embedded in the generated datapack; custom
       density functions (`wildheart:plate_elevation` / `plate_boundary`)
       sampling a cached raster O(1); edge falloff to ocean; vanilla world
-      border set to the chosen size on first load
+      border set to the chosen size on first load; vertical bounds
+      (independent lowest/highest Y, −2000…+2000, auto-rounded to 16,
+      defaults −752/+1504) written into the overridden dimension type,
+      with per-preset chunk-gen/lighting/memory benchmarks (2256-block
+      default span = 141 sections/column vs vanilla 24)
 - [ ] Datagen override of `minecraft:overworld` noise settings: extended
       continental/erosion/ridge fields modulated by plate fields,
       temperature & humidity fields, sea level, surface rules (geology +

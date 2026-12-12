@@ -72,6 +72,15 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    (x ∈ [−4000, 4000], z ∈ [−4000, 4000]). Plate count scales with
    world area from a minimum of **13 plates at 4000** wide (see
    [GEOLOGY_AND_MATERIALS.md](design/GEOLOGY_AND_MATERIALS.md)).
+7. **Adjustable vertical dimension.** The world's height is configurable in
+   the customization menu, with the **upper and lower Y boundaries set
+   independently**: permitted input range −2000 (lowest) to +2000 (highest),
+   maximum total span 4000 blocks (Minecraft's own hard limits, verified in
+   26.3 sources, are −2032…+2032 with 16-block multiples). Defaults: highest
+   Y **1500**, lowest Y **−750**, automatically **rounded to the nearest
+   16-block-aligned boundaries** the engine requires — **+1504 / −752**
+   effective (span 2256; upper boundary exclusive, so the highest usable
+   block is Y=1503).
 
 ## Hard constraints
 

@@ -70,7 +70,23 @@ time the client calculates the full plate layout from seed + profile
 and embeds it in the generated datapack; custom density-function types then
 sample a cached raster of plate/boundary fields in O(1) per sample.
 Elevation tapers to ocean at the edges, and the vanilla world border is set
-to the chosen size on first load. Plates are explicit simulated objects
+to the chosen size on first load.
+
+**Vertical dimension.** The generated datapack also overrides the
+`minecraft:overworld` dimension type's `min_y` / `height` /
+`logical_height` from the independently-configured lowest/highest Y inputs
+(entered default −750/+1500, permitted −2000…+2000, span ≤ 4000, effective
+defaults **−752/+1504** after rounding — see CONFIG_AND_PRESETS). Verified
+26.3 engine constraints (`DimensionType` codec/constructor): `min_y` and
+`height` must be multiples of 16, `height` ∈ [16, 4064], upper boundary
+(`min_y + height`) ≤ 2032 exclusive, lowest ≥ −2032; our ±2000 UI limits sit
+inside those. UI rounding is `round(v/16)×16` applied per boundary, with
+clamping and span validation before the datapack is written. Note the cost:
+the default span of 2256 blocks is 141 chunk sections per column vs
+vanilla's 24 — Phase 2 must benchmark generation/lighting/memory per height
+preset (§6).
+
+Plates are explicit simulated objects
 (type, velocity, neighbours) — neighbouring plates classify each boundary
 as convergent/divergent/transform, which drives ranges, arcs, rifts and
 faults. This is the core of "calculate everything before creating the
@@ -177,7 +193,11 @@ requirements, version ranges and side declarations:
    temperature) before expensive placement.
 5. Client rendering additions (seasonal colours, wind particles) are
    cosmetic-only, capped, and part of the Performance preset.
-6. Every system ships with an **off/mild/realistic** config level, defaulting
+6. Vertical span multiplies per-column section work (default 2256 blocks =
+   141 sections vs vanilla 24): benchmark generation, lighting and chunk
+   memory per height preset before shipping defaults; the Performance
+   preset ships a much shorter span.
+7. Every system ships with an **off/mild/realistic** config level, defaulting
    to a preset that keeps a vanilla-grade machine comfortable.
 
 ## 7. Package layout (evolution of the template)

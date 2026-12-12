@@ -92,7 +92,12 @@ driven at generation (they're local detail, not planetary structure).
 ## 2. Rock strata (surface + underground)
 
 Depth banding with noise-warped boundaries (folding), chosen by surface
-rules + Lithostitched density features:
+rules + Lithostitched density features. Bands are anchored **relative to
+the surface / sea level**, not stretched to the world's bottom: raising the
+vertical span (default bottom −752, top +1504) deepens the basement and
+extends deep-crust layers below the vanilla −64 floor without thickening
+the sedimentary belt. Cave/ore depth windows likewise stay anchored to
+surface/sea-level references:
 
 ```
 y bands (warped by fold noise ±8 blocks, scaled by plate pressure):
