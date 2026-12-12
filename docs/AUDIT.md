@@ -160,6 +160,14 @@ this decides what must be spiked or re-decided before implementation.
   systems (hazards lifecycle, ecosystems behaviour, agriculture…) after.
 - **F8/F9/F10:** accepted limitations (async preview, regional-daylight
   approximation, API hosting decision deferred to Phase 8).
+- **Custom blocks decision (user):** WildHeart makes its own geological
+  blocks; no block-content mod is adopted. Evaluated: Minecraft Mineralogy
+  6 + MMD OreSpawn 4 (26.3 builds exist, 32-rock vocabulary — strongest
+  candidate, but OreSpawn formations would fight our strata and it adds
+  out-of-scope content), Quark (no 26.3 build), Blockus (Fabric only),
+  Create (inappropriate dependency), Nova Stones/World of Stone/Rocks Done
+  Right (no 26.3), Must Have More Bricks/DecorBlock (decorative only, no
+  worldgen). Our limestone/marble (B1) stay; later tiers are ours too.
 
 ## Questions needing your decision
 

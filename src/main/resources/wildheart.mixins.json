@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "io.github.abhinavkumarmauryax.wildheart.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "CreateWorldScreenAccessor",
+    "CreateWorldScreenMixin",
+    "GridLayoutTabAccessor",
+    "WorldTabAccessor",
+    "WorldTabMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

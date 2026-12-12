@@ -171,7 +171,24 @@ for name, tex, kind, cube in blocks:
                {"model": {"type": "minecraft:model", "model": f"wildheart:block/{name}"}})
 
 # ---------- lang ----------
-lang = {"itemGroup.wildheart": "WildHeart"}
+lang = {
+    "itemGroup.wildheart": "WildHeart",
+    "gui.wildheart.customize": "Customize (WildHeart)",
+    "gui.wildheart.title": "WildHeart World Customization",
+    "gui.wildheart.category.basic": "Basic",
+    "gui.wildheart.category.geology": "Geology",
+    "gui.wildheart.basic.desc": "World seed: %s (from Create World screen)",
+    "gui.wildheart.preset": "Preset",
+    "gui.wildheart.finiteWorld": "Finite world",
+    "gui.wildheart.finiteWorld.desc": "Enforce the world border at the chosen size; the world is a square of that side length.",
+    "gui.wildheart.worldBorderSize": "World size (blocks)",
+    "gui.wildheart.worldBorderSize.desc": "Full side length of the square world (X and Z extent). Default 8000, minimum 4000.",
+    "gui.wildheart.lowestY": "Lowest Y",
+    "gui.wildheart.highestY": "Highest Y",
+    "gui.wildheart.yBounds.desc": "Entered values round to the nearest 16-block boundary (defaults -750 -> -752, 1500 -> 1504). Range -2000..2000.",
+    "gui.wildheart.geologicalYears": "Geological simulation time (years)",
+    "gui.wildheart.geologicalYears.desc": "Years of tectonic simulation before creation (plates freeze after). Default 1 billion, max 10 billion.",
+}
 for name, tex, kind, cube in blocks:
     lang[f'block.wildheart.{name}'] = name.replace('_', ' ').title()
 write_json(RES / 'assets/wildheart/lang/en_us.json', lang)
