@@ -89,10 +89,20 @@ only after terrain phases. Current focus is terrain/worldgen only.
       block colours on client, dead/snowy seasonal variants
 - [ ] Rivers/lakes/beaches refinement, cave-biome character by rock type
 
-## Phase 6 — Volcanoes & dynamic events
-- [ ] Volcanic cones/vents (density + placed features), lava flows
-- [ ] Eruption events (particles, ash fall, block changes) sampled and
-      budget-capped; plate-boundary features
+## Phase 6 — Volcanoes, earthquakes & secondary hazards
+- [ ] Volcanic landforms for all major types (subduction arcs, island
+      arcs, hotspot tracks, flood basalts, rift volcanism, calderas):
+      cones/vents (density + placed features), lava/ash deposits, dike
+      swarms; registries saved with the world
+- [ ] Eruption system during gameplay (plates frozen): magma-chamber
+      pressure, dormant/active states, effusive flows and explosive
+      eruptions, budget-capped
+- [ ] Earthquake system: fault stress accumulation from stored loading
+      rates, magnitude from rupture length, Omori aftershocks, surface/
+      underground consequences, region-dependent rates
+- [ ] Secondary hazards connected to other systems: tsunami, landslide,
+      avalanche, soil liquefaction, ashfall (wind), lahars (rain)
+      — each gated on its input systems (VOLCANOES_AND_HAZARDS.md §4)
 
 ## Phase 7 — Polish, presets, compatibility
 - [ ] Preset tuning passes with timings on low-end targets

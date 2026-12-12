@@ -227,6 +227,13 @@ plausibility over per-chunk fakery):
 - **Radial dike swarms** — around hotspots: radial basalt dike traces
   (underground basalt walls, surface fissure hints).
 
+Volcano types, eruption mechanics, earthquakes and secondary hazards are
+designed in [VOLCANOES_AND_HAZARDS.md](VOLCANOES_AND_HAZARDS.md): all major
+volcanism types form during evolution (subduction arcs, island arcs,
+hotspot tracks, flood basalts, rift volcanism, calderas), while eruptions
+and earthquakes continue during gameplay from the saved registry — plates
+themselves stay stationary.
+
 Effects: elevation steps/scarps and range-front cliffs in terrain;
 fractured-rock bands along traces (cave-prone, §5); preferential mineral
 pathways along faults for the ore phase (§4); basin-bounding structure for

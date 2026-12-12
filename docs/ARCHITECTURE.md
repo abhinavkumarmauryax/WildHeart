@@ -5,6 +5,7 @@ Detailed subsystem designs live in [`docs/design/`](design/):
 [Climate Model](design/CLIMATE_MODEL.md) ·
 [Geology & Materials](design/GEOLOGY_AND_MATERIALS.md) ·
 [Gameplay Systems](design/GAMEPLAY_SYSTEMS.md) ·
+[Volcanoes, Earthquakes & Hazards](design/VOLCANOES_AND_HAZARDS.md) ·
 [Config & Presets](design/CONFIG_AND_PRESETS.md)
 
 ## 1. No new world type: modifying the default Overworld
@@ -129,6 +130,13 @@ All runtime systems are **server-side, sampled, and cached**:
   and season; configurable to vanilla-like at the mildest preset.
 - **Progression** — material/climate gating of recipes as a later phase
   (`neoforge:recipe_condition` / custom conditions driven by world settings).
+- **Volcanic & seismic hazards** — plates stay frozen after creation, but
+  volcanoes (magma-chamber pressure, dormant/active states, eruptions) and
+  faults (stress accumulation, magnitudes, Omori aftershocks) keep running
+  from the saved geological configuration, with secondary hazards
+  (tsunami, landslide, avalanche, liquefaction, ashfall, lahar)
+  propagating through terrain/climate/wind/weather systems
+  ([VOLCANOES_AND_HAZARDS.md](design/VOLCANOES_AND_HAZARDS.md)).
 
 Sampling rule of thumb: **nothing scans the world per tick**. Per-player or
 per-chunk values are computed on intervals (≥ 20 ticks, typically 100),
