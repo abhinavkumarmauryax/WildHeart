@@ -29,6 +29,14 @@ parameters, hotspots — all derive deterministically from
   sim raster, so client and server build the identical planet.
 - Bumping `simVersion` (algorithm change) may change the planet for a given
   seed — that's a deliberate, documented migration, like a datapack change.
+- **Runtime determinism (wherever practical):** post-creation systems draw
+  randomness only from seeded streams keyed by (world seed, saved counters,
+  region/entity id) — never wall-clock or unseeded RNG. The same seed +
+  saved state + configuration + inputs reproduce the same trajectory
+  (weather rolls, eruptions, migrations), aiding debugging, multiplayer
+  consistency and save recovery. RNG stream positions are part of
+  `SavedData`, so pausing (world unload) and resuming continues the exact
+  sequence.
 - **Settings are saved with the world and outrank global mod settings:** the
   exact profile used at creation lives in the world's generated datapack +
   `SavedData` snapshot; later edits to global/client config never alter an

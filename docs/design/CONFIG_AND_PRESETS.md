@@ -134,6 +134,14 @@ per-season durations (default 7 each, Advanced override; year = sum) ·
 unless overridden) — finer = sharper fields, slower creation, more memory;
 UI previews cell counts + estimated memory (WORLD_SIMULATION §2)
 
+**System modules (independent enable/disable; creation-locked ones labelled)**
+Toggles for: tectonics *(creation-locked)*, hydrology, climate/atmosphere,
+ecosystems, caves *(creation-locked fields)*, oceans/marine, agriculture,
+survival gameplay, geological hazards, atmospheric hazards, civilization/
+NPCs *(future)*, materials/progression, sky visuals *(client)*. Disabling
+degrades dependents to fallbacks, never breaks the world
+(ARCHITECTURE §8). Default: all on (Realistic).
+
 **Performance (per-world, affects generation choices)**
 `densityBudget` {performance, balanced, quality} — gates extra density
 nodes/fields at datapack-generation time; `featureDensityScale` 0.5–1.5

@@ -301,3 +301,30 @@ io.github.abhinavkumarmauryax.wildheart
 └── client/
     └── screen/               # YACL customization screens (incl. pre-creation)
 ```
+
+## 8. Modular architecture & independent disablement
+
+WildHeart is a collection of independent-but-interconnected modules with
+defined interfaces (field providers in, fields/events out), not a monolith:
+
+| Module | Responsibility | Disable fallback |
+|---|---|---|
+| Core Simulation Engine | calendar/clock, multi-scale scheduler, determinism RNG streams, module registry, `SavedData` state | always on (the spine everything registers with) |
+| Geological & Tectonic Engine | plates, boundaries, faults, crust/composition, ores *(creation-time; locked per world after creation)* | Vanilla-like preset: vanilla overworld untouched |
+| Terrain & Hydrology Engine | elevation fields, drainage, rivers/lakes, groundwater, glaciers, oceans | static water levels; vanilla-ish terrain detail only |
+| Climate & Atmosphere Engine | derived climate fields, weather, storms, sky state (§CLIMATE 7–8) | vanilla biome temperatures/weather sky |
+| Ecosystem & Biodiversity Engine | ecoregions, vegetation, soils, habitats, wildlife, succession | vanilla biome vegetation/spawns |
+| Survival & Gameplay Engine | temperature, wind, hunger, agriculture, domestication | vanilla survival rules |
+| Civilization & NPC Engine | settlements/populations/light pollution (future scope) | vanilla villages untouched |
+| Materials, Crafting & Progression Engine | custom blocks/items/recipes gating | vanilla progression; existing blocks remain placed |
+| Rendering, UI & Configuration | sky rendering, HUD, YACL screens, profiles | vanilla sky/HUD; config files only |
+
+Rules: every module (except Core) has a per-world enable toggle (+ levels
+where §6.7 applies); modules may only depend on *fields/events* of others,
+never on their internals, so disabling one degrades dependents to the
+fallback above instead of breaking them (e.g. ecosystems off ⇒ vanilla
+vegetation on WildHeart terrain; climate off ⇒ vanilla biome temps on
+WildHeart geography). Creation-time modules lock at world creation (their
+toggle is a pre-creation setting, labelled as such); runtime modules toggle
+live. This modularity is also the development/testing unit: modules ship
+and benchmark independently.

@@ -61,6 +61,14 @@ wildlife populations and migration — under a strict multi-scale budget:
 | Local | detailed near players | Materialised block changes within per-tick budgets: bank erosion/deposition, floodplain inundation within saved flood masks, vegetation growth events, snow accumulation/melt, lava/ash deposits |
 | Inactive | unloaded chunks | **No ticking.** Elapsed game time is accumulated; when a chunk/region loads, its systems catch up by applying the accumulated delta in one bounded pass (growth stages advanced, levels adjusted, deposits aged) — a decade away is one calculation, not a decade of ticks |
 
+**World-unload pause (absolute):** all simulation clocks are *game* ticks
+(absolute day counter, sampled-system timers). When the world/server is
+unloaded, everything freezes — seasons, weather, ecosystems, hazards,
+resource stocks — and resumes exactly where it stopped on next load. There
+is **no wall-clock catch-up** across sessions; the inactive-region
+accumulation above applies only *within* a loaded session (chunks unloaded
+while the server keeps ticking), measured in elapsed game ticks.
+
 Materialisation rule (consistency + performance): simulation *state* is
 fields + clocks, not blocks. Block changes happen only where/when chunks
 are loaded and inside hard per-tick budgets; base terrain geometry carved

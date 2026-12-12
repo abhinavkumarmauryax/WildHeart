@@ -138,6 +138,12 @@ only after terrain phases. Current focus is terrain/worldgen only.
 - [ ] Dynamic systems: river erosion/deposition, lake & groundwater
       levels, vegetation spread + succession, soil development/degradation,
       glacier advance/retreat + snowpack, wildlife populations/migration
+- [ ] Modularisation pass: module registry + interfaces, per-module
+      enable/disable with safe fallbacks, deterministic RNG streams
+      (seed + saved counters), full pause on world unload
+- [ ] Sky system (client): scattering colours, typed moving clouds,
+      star visibility by atmosphere/light pollution, haze/fog, dynamic
+      illumination from synced atmosphere state
 - [ ] Multiplayer/dedicated-server hardening: server-authoritative
       simulation throughout, login snapshots + throttled deltas (calendar,
       weather, hazards, per-player samples), radius-limited event

@@ -115,6 +115,22 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    16-block-aligned boundaries** the engine requires — **+1504 / −752**
    effective (span 2256; upper boundary exclusive, so the highest usable
    block is Y=1503).
+8. **Modular, deterministic, pausable.** WildHeart is a collection of
+   independent modules with defined interfaces (core engine, geology/
+   tectonics, terrain/hydrology, climate/atmosphere, ecosystems, survival/
+   gameplay, civilization/NPCs, materials/progression, rendering/UI/config);
+   **every major system is independently configurable and disableable**
+   wherever technically possible, with dependencies handled safely so
+   disabling one system degrades gracefully instead of breaking others.
+   Simulation is **deterministic wherever practical** (same seed + saved
+   state + configuration + inputs ⇒ same results — reproducibility, debug,
+   save recovery). **All simulation pauses when the world is unloaded** —
+   seasons, weather, ecosystems and every other system advance only while
+   the world is loaded, with no wall-clock catch-up. The sky is a physically
+   informed environmental system (scattering colours, typed moving clouds,
+   star visibility by atmosphere/light pollution, haze/fog, changing
+   illumination, weather-dependent appearance) within the 2D model — no 3D
+   planetary simulation.
 
 ## Hard constraints
 

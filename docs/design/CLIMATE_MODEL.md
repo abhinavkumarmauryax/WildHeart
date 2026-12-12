@@ -126,6 +126,36 @@ precomputation (same raster pass as plates/hydrology):
   storms along subpolar lows, heatwaves/droughts from persistent pressure
   anomalies — all sampled from these fields, none hard-coded to biome IDs.
 
+## 8. Sky & atmosphere visuals (physically informed, client cosmetic)
+
+The sky is an environmental system, not a decorative skybox — driven
+server-side by the synced atmosphere state (cloud cover, storm state,
+aerosol/ash load, humidity/fog) and rendered client-side. Still 2D: sun/
+moon are the vanilla time-driven discs (moon phase from the calendar day
+counter); no 3D orbital model, no eclipses v1 (rare alignment events are
+a later cosmetic option).
+
+- **Sky colours by scattering:** gradient stops by sun elevation —
+  Rayleigh-flavoured blue at noon, warm scattering at dawn/dusk — tinted
+  by aerosol/humidity/ash load (smoky orange-grey near eruptions/fires,
+  hazy pale in humid tropics, deep clear blue in dry polar air).
+- **Clouds:** fields from humidity × pressure × weather fronts — types
+  (fair cumulus, stratus deck, cumulonimbus storm towers), coverage/
+  density, movement by the prevailing-wind field, precipitation tied to
+  type (the same state that drives rain/snow).
+- **Stars:** visibility = darkness × cloud-free × aerosol clarity ×
+  (1 − light pollution); light-pollution field ≈ 0 until civilization
+  density exists (CIVILIZATION module), then settlement-based.
+- **Haze/fog/visibility:** fog density/distance from humidity, aerosols,
+  ashfall and weather (blizzard whiteout, volcanic vog) — synced as
+  atmosphere state, applied client-side.
+- **Illumination:** sunlight intensity/colour shifts through the day and
+  with weather/season (via dimension/biome environment attributes where
+  the 26.3 API allows), so overcast winter noon genuinely feels darker
+  than clear summer noon; shadows follow the vanilla sun.
+- Disabling the Sky module (client toggle) restores the vanilla sky
+  exactly; server state is unaffected (ARCHITECTURE §8).
+
 ## 6. Performance notes
 
 - Latitude is a linear function of z — the cheapest field in the pipeline.
