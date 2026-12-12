@@ -2,7 +2,9 @@
 
 Working plan from design freeze (docs/VISION, ARCHITECTURE, design/*,
 AUDIT). Each build ends with: `./gradlew build` green, dedicated-server
-smoke test, commit + push, and a test report to the project owner.
+smoke test, commit + push to `main`, a **full GitHub release** (never a
+pre-release) with the built jar attached, and a test report to the
+project owner.
 
 v1 scope (confirmed): finite world, plates/climate fields, terrain &
 hydrology geography (DEM-first), climate fields, first materials
