@@ -15,7 +15,10 @@ world is finite and every feature is Earth-like, its geography is
 
 ### 1.1 Plate layout generation (at Create time)
 
-From the world seed + settings, the client computes (deterministic RNG):
+From the world seed + settings, the client computes (deterministic RNG) the
+plates' **initial** layout at time −`tectonicYears`, then simulates their
+motion forward to the present day (§1.5) — the world's geography is the
+*outcome* of that history, not just the final plate positions:
 
 - `plateCount = max(13, round(13 × (worldSize / 4000)²))` — plate *density*
   stays constant, so plates keep a realistic characteristic size (~1250
@@ -81,13 +84,61 @@ world border is set to the chosen size (centre 0,0) on first world load.
 Expanding the border later reveals ocean — the plates were calculated for
 the original size, and the docs/UI say so.
 
-### 1.5 What "calculate everything" covers at create time
+### 1.5 Tectonic simulation over geological time — then frozen
 
-Plate layout + boundary types (§1.1–1.2), continent grouping, volcano/
-hotspot positions, equator offset (CLIMATE_MODEL), and the climate field
-parameters — all derived from seed + profile and written into the generated
-datapack before the world exists. Rivers/caves/detail stay density-noise
-driven at generation (they're local detail, not planetary structure).
+**Plates move only before creation. Once the world exists, plate movement
+stops permanently** — no boundary migration, uplift or subsidence during
+gameplay, ever. All geological change is history by the time the player
+spawns.
+
+The customization menu has a **`tectonicYears` setting — years passed**
+(millions of years; proposed default **50 Ma**, range 0–500 Ma, to confirm).
+The pre-creation simulation integrates plate motion over that span:
+
+1. **Initialise** plates (seeds, type, velocity) at t = −years (§1.1).
+2. **Step forward** in bounded steps (step size scales so total steps ≤ ~200
+   for performance). Each step: seeds move by `velocity × dt` (plate speeds
+   are generated per plate, map-scaled); boundaries (Voronoi edges) migrate
+   with them; deformation **accumulates where boundaries have been**:
+   - convergent boundary ⇒ uplift added along its path (ranges widen as the
+     boundary sweeps), trench deepened on the subducting side, volcanic-arc
+     field deposited at the arc offset;
+   - divergent boundary ⇒ rift depression carved along its path;
+   - transform boundary ⇒ fault-valley graze along its path;
+   - continental collisions ⇒ plateau thickening.
+3. **Erode between steps**: uplift fields are smoothed/decayed toward
+   equilibrium (older, longer simulations produce broader, more worn
+   ranges and wider valleys; young simulations stay jagged and narrow).
+   Sedimentary basins accumulate behind arcs and in rifts (future
+   limestone/shale country, §2).
+4. **Freeze**: final plate positions, boundary types and accumulated fields
+   are the world's permanent geography. There is no runtime tectonic tick.
+
+Effect of the setting (the "years passed" dial):
+
+| tectonicYears | Resulting world character |
+|---|---|
+| 0–5 Ma | Young planet: narrow jagged ranges, sharp fresh boundaries, dramatic volcanoes, raw crust, little erosion |
+| ~50 Ma (proposed default) | Mature: broad mountain belts along migrated boundaries, incised valleys, established trenches/rifts, worn plains |
+| 200–500 Ma | Ancient: ranges heavily eroded and widened (some decayed), deep sedimentary basins, mature continents (supercontinent assembly possible) |
+
+**Compact baking, deterministic rebuild:** the generated datapack embeds
+the simulation *inputs* (initial seeds, velocities, years, step/erosion
+parameters, sim version) — small JSON — inside the density-function codec.
+The identical simulation then runs once on world load (client or server,
+same code, ~512² sim grid with boundary-local updates) to materialise the
+final rasters, which are cached like §1.3. Same seed + settings ⇒ same
+planet on every machine, and creating the world is still where every
+decision is calculated and fixed.
+
+### 1.6 What "calculate everything" covers at create time
+
+Plate layout + its full simulated history (§1.1–1.5, driven by
+`tectonicYears`), continent grouping, volcano/hotspot positions, equator
+offset (CLIMATE_MODEL), and the climate field parameters — all derived
+from seed + profile and written into the generated datapack before the
+world exists. Rivers/caves/detail stay density-noise driven at generation
+(they're local detail, not planetary structure).
 
 ## 2. Rock strata (surface + underground)
 

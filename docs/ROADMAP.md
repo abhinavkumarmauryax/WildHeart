@@ -39,7 +39,10 @@ button** on the Create World screen.
       min 4000) → plate layout calculated at create time (min 13 plates at
       4000, area-scaled) and embedded in the generated datapack; custom
       density functions (`wildheart:plate_elevation` / `plate_boundary`)
-      sampling a cached raster O(1); edge falloff to ocean; vanilla world
+      sampling a cached raster O(1) — plates first integrated over
+      `tectonicYears` (menu "Years passed", default 50 Ma proposed) with
+      accumulated uplift/trench/rift/arc fields + erosion, then frozen
+      permanently (no movement during gameplay); edge falloff to ocean; vanilla world
       border set to the chosen size on first load; vertical bounds
       (independent lowest/highest Y, −2000…+2000, auto-rounded to 16,
       defaults −752/+1504) written into the overridden dimension type,

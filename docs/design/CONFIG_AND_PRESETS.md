@@ -20,6 +20,7 @@ with that label, gameplay/client fully editable.
 |---|---|---|---|---|
 | Finite world / world size | off (infinite vanilla) | 8000 | 8000 | 4000 |
 | Vertical bounds (lowest…highest Y) | vanilla (−64…320) | −752…1504 (span 2256) | −2000…2000 (span 4000) | −256…512 (span 768, proposed) |
+| Tectonic years passed (Ma, pre-creation simulation; frozen after) | n/a (vanilla) | 50 | 200 | 20 |
 | Terrain amplitude (mountain height ×) | 1.0 (vanilla fields) | 1.3 | 1.8 | 1.1 |
 | Plate activity (boundary boost) | off | on | on ×1.5 | on |
 | Sea level | 63 | 63 | 56 | 63 |
@@ -54,7 +55,9 @@ exclusive). Engine hard limits (26.3 `DimensionType`, verified): boundaries
 16-aligned, lowest ≥ −2032, upper ≤ 2032, span ≤ 4064 — UI limits stay
 inside them. UI shows derived total height + section count. Minimum span:
 engine allows 16; a playable minimum is proposed at 256 (TBD in planning) ·
-`terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `seaLevel` 40–80 ·
+`terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `tectonicYears`
+(millions of years passed, menu label "Years passed") 0–500, default 50
+(proposed) — pre-creation only; plates frozen after creation · `seaLevel` 40–80 ·
 `maxLatitudeDeg` 30–85 (default 60; replaces blocksPerDegree — finite
 worlds normalise latitude, CLIMATE_MODEL §1) · `equatorMode` {seed, fixed-0} ·
 `temperatureScale` 0.5–1.5 · `humidityScale` 0.5–1.5 · `caveDensity`

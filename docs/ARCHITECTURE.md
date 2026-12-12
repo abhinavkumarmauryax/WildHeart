@@ -93,6 +93,15 @@ faults. This is the core of "calculate everything before creating the
 world": planetary structure is decided up front, local noise adds detail
 during generation.
 
+**Tectonic time.** Before creation, plates are integrated over
+`tectonicYears` (millions of years, customization-menu setting; proposed
+default 50 Ma, range 0–500): boundaries migrate, uplift/trench/rift/volcanic
+fields accumulate along their paths, and erosion wears ranges toward
+equilibrium (GEOLOGY_AND_MATERIALS §1.5). The generated datapack embeds the
+simulation inputs; the identical bounded simulation materialises the final
+rasters once on load, deterministically. **After creation plates never move
+again** — there is no runtime tectonic simulation by design.
+
 ## 3. Gameplay systems (runtime)
 
 All runtime systems are **server-side, sampled, and cached**:

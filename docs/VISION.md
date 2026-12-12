@@ -48,7 +48,12 @@ vanilla. WildHeart silently replaces how that world is generated and played:
 ## Established requirements (binding)
 
 1. **Earth simulation** — oceans, continents, tectonics, geography, atmosphere,
-   volcanism, caves, hydrology, and other natural systems.
+   volcanism, caves, hydrology, and other natural systems. Tectonics are
+   simulated over a configurable span of geological time (`tectonicYears`,
+   millions of years — the "years passed" option in the customization menu)
+   **before world creation**; plate movement then **stops permanently** —
+   geography is fixed history once the world exists, never changing during
+   gameplay.
 2. **Independent world generation** — custom terrain, biomes, trees,
    geological composition, and world-generation rules (WildHeart's own rules,
    generated inside the default world — see constraint 1 below).
