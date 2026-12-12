@@ -97,6 +97,12 @@ worlds normalise latitude, CLIMATE_MODEL §1) · `equatorMode` {seed, fixed-0} �
 `hudTemperature` bool · `hudWind` bool · `seasonalFoliage` bool ·
 `windParticles` bool · `particleDensity` {low, medium, high}
 
+**Simulation resolution (Advanced, pre-creation)**
+`resolutionGlobal` / `resolutionRegional` raster cell sizes in blocks
+(defaults ~128 / ~8 at 8000 world; regional adaptive to cap total cells
+unless overridden) — finer = sharper fields, slower creation, more memory;
+UI previews cell counts + estimated memory (WORLD_SIMULATION §2)
+
 **Performance (per-world, affects generation choices)**
 `densityBudget` {performance, balanced, quality} — gates extra density
 nodes/fields at datapack-generation time; `featureDensityScale` 0.5–1.5

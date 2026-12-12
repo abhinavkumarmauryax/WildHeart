@@ -62,7 +62,15 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    proves the rule: plates stay stationary, but magma systems and fault
    stress keep operating during gameplay from the saved geological
    configuration, including secondary hazards — tsunamis, landslides,
-   avalanches, liquefaction, ashfall, lahars.) Plates carry realistic geological properties (continental/
+   avalanches, liquefaction, ashfall, lahars.) **All other Earth systems keep
+   evolving after creation** — river erosion/sedimentation, lake and
+   groundwater levels, vegetation and ecological succession, soil
+   development, glacier movement and snow, seasonal and long-term climate
+   variation, wildlife populations and migration — through a multi-scale
+   simulation (local detailed / regional simplified / global lightweight /
+   inactive time-accumulated catch-up) implemented over hierarchical 2D
+   grids and a staged, dependency-driven generation pipeline
+   ([WORLD_SIMULATION.md](design/WORLD_SIMULATION.md)). Plates carry realistic geological properties (continental/
    oceanic crust, thickness and density, age, composition, elevation,
    movement direction/velocity) plus Minecraft-simulation traits, and those
    properties determine interactions and landforms. The resulting geological

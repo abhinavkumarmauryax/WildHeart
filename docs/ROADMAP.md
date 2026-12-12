@@ -117,7 +117,20 @@ only after terrain phases. Current focus is terrain/worldgen only.
       avalanche, soil liquefaction, ashfall (wind), lahars (rain)
       — each gated on its input systems (VOLCANOES_AND_HAZARDS.md §4)
 
-## Phase 7 — Polish, presets, compatibility
+## Phase 7 — Living world simulation (multi-scale runtime)
+- [ ] Staged pipeline + hierarchical grids (global/regional/local) with
+      Advanced resolution settings; simulation state retained in SavedData
+- [ ] Multi-scale runtime: global climate/season drift, regional basin/
+      soil/vegetation/glacier updates, local budgeted materialisation,
+      inactive-region time-accumulated catch-up on chunk load
+- [ ] Dynamic systems: river erosion/deposition, lake & groundwater
+      levels, vegetation spread + succession, soil development/degradation,
+      glacier advance/retreat + snowpack, wildlife populations/migration
+- [ ] Atmospheric/hydrological hazards emerging from the fields: floods/
+      flash floods, droughts/heatwaves, tropical cyclones/severe storms,
+      tornadoes, blizzards, wildfires (+ ecological aftermath)
+
+## Phase 8 — Polish, presets, compatibility
 - [ ] Preset tuning passes with timings on low-end targets
 - [ ] Datapack/mod compatibility pass (structures, biome tags, other mods'
       biomes via TerraBlender/Lithostitched hooks)

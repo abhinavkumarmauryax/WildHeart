@@ -446,12 +446,15 @@ belts; redstone: hydrothermal/deep systems — final mapping tuned in playtests)
 `configured_feature` ore features gated by Lithostitched density features
 sampling the process fields; biome-independent within the right geology.
 
-## 5. Caves
+## 5. Caves & underground systems
 
-- v1: tuned vanilla cheese/spaghetti + aquifers over the new terrain.
-- Rock character: density-feature passes make limestone cave systems larger
-  and wetter, granite systems tighter/drier, basalt tubes near volcanoes.
-- No custom cave generator; all density/feature driven (§6 performance).
+Full design in [CAVES_AND_UNDERGROUND.md](CAVES_AND_UNDERGROUND.md):
+process-formed systems (karst dissolution in limestone by groundwater,
+lava tubes in flows, fault/fracture caves, deep caverns), multi-level
+histories from former water tables, underground rivers/lakes/aquifers,
+speleothems and mineral formations by rock, deep geological layers, and
+underground ecosystems. Base remains tuned vanilla cheese/spaghetti +
+aquifers modulated by the cave fields — no custom cave generator.
 
 ## 6. Progression (principles — details refined with playtests)
 

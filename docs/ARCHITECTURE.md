@@ -5,6 +5,8 @@ Detailed subsystem designs live in [`docs/design/`](design/):
 [Climate Model](design/CLIMATE_MODEL.md) ·
 [Hydrology](design/HYDROLOGY.md) ·
 [Ecosystems & Soils](design/ECOSYSTEMS_AND_SOILS.md) ·
+[Caves & Underground](design/CAVES_AND_UNDERGROUND.md) ·
+[World Simulation](design/WORLD_SIMULATION.md) ·
 [Geology & Materials](design/GEOLOGY_AND_MATERIALS.md) ·
 [Gameplay Systems](design/GAMEPLAY_SYSTEMS.md) ·
 [Volcanoes, Earthquakes & Hazards](design/VOLCANOES_AND_HAZARDS.md) ·
@@ -227,6 +229,22 @@ requirements, version ranges and side declarations:
    preset ships a much shorter span.
 7. Every system ships with an **off/mild/realistic** config level, defaulting
    to a preset that keeps a vanilla-grade machine comfortable.
+
+## 6.1 World simulation architecture (pipeline, grids, runtime tiers)
+
+Generation is a **dependency-driven staged pipeline** (tectonics → crust/
+composition → elevation → hydrology → climate → soils/ecosystems → caves →
+finalise+save), each stage consuming the previous fields; the resulting
+simulation state is retained in `SavedData` for gameplay. Simulation runs
+on **hierarchical 2D grids** (global ~128-block cells for planetary
+climate, regional ~8-block main raster, local block-level detail via noise
+at generation), with resolutions configurable in Advanced settings
+(trading generation time/memory for detail). After creation, everything
+except plate motion keeps evolving under a **multi-scale runtime**: global
+systems on slow closed-form updates, regional systems sampled per loaded
+region, local materialised block changes near players inside hard tick
+budgets, and **inactive regions accumulate elapsed time and catch up in one
+bounded pass when loaded** — a living world without per-tick world scans.
 
 ## 7. Package layout (evolution of the template)
 
