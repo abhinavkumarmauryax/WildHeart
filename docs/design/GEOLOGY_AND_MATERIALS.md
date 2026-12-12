@@ -4,8 +4,12 @@ Status: design refinement (pre-implementation). Phases 2, 3, 6.
 
 ## 1. Finite world & explicit plates (precomputed)
 
-The world is **finite**: a square of `worldBorderSize` blocks (default 8000,
-minimum 4000; centre 0,0), enforced by the vanilla world border. Because the
+The world is **finite**: a **square** of `worldBorderSize` blocks **on both
+axes** (default 8000, minimum 4000; centre 0,0) — the size is the full side
+length, i.e. the vanilla world border's X and Z extent at a 1:1 ratio. An
+8000 world is an **8000 × 8000** boundary (x ∈ [−4000, 4000],
+z ∈ [−4000, 4000]; corners at (±4000, ±4000)), enforced by the vanilla
+world border. Because the
 world is finite and every feature is Earth-like, its geography is
 **calculated before creation** instead of being improvised from noise:
 

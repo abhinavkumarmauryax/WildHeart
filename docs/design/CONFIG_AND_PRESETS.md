@@ -40,8 +40,10 @@ Presets are starting points; every cell is an individual setting.
 
 **World (pre-creation, worldgen-baked)**
 `finiteWorld` bool · `worldBorderSize` **text input**, default **8000**,
-minimum **4000**, proposed maximum 16000 (validation: digits only, clamped
-with a warning; derived plate count `max(13, round(13×(size/4000)²))` shown
+minimum **4000**, proposed maximum 16000 — the **full side length of the
+square world on both axes** (vanilla world border X/Z extent, 1:1; 8000 ⇒
+8000×8000, x/z ∈ [−4000, 4000]) (validation: digits only, clamped with a
+warning; derived plate count `max(13, round(13×(size/4000)²))` shown
 read-only next to the field) · `edgeFalloff` 0.02–0.2 (fraction of size) ·
 `terrainAmplitude` 0.5–2.5 · `plateActivity` 0–2 · `seaLevel` 40–80 ·
 `maxLatitudeDeg` 30–85 (default 60; replaces blocksPerDegree — finite

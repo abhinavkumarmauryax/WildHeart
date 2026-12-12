@@ -66,7 +66,10 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    **calculated before the world is created** and baked into that world's
    generated datapack, rather than improvised chunk-by-chunk from noise
    alone. The customization screen has a **text input for world size**:
-   default **8000**, minimum **4000** (blocks wide). Plate count scales with
+   default **8000**, minimum **4000**. The size is the **full side length of
+   a square world on both axes** — the vanilla world border's X and Z extent
+   (1:1): an 8000 world has an **8000 × 8000** boundary
+   (x ∈ [−4000, 4000], z ∈ [−4000, 4000]). Plate count scales with
    world area from a minimum of **13 plates at 4000** wide (see
    [GEOLOGY_AND_MATERIALS.md](design/GEOLOGY_AND_MATERIALS.md)).
 
