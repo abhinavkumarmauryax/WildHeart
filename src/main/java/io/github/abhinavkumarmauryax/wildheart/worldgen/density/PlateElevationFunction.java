@@ -34,7 +34,7 @@ public record PlateElevationFunction() implements DensityFunction {
 
     @Override
     public Interval range() {
-        return Interval.of(-1.0F, 1.5F);
+        return Interval.of(-0.25F, 0.55F);
     }
 
     @Override
@@ -56,7 +56,17 @@ public record PlateElevationFunction() implements DensityFunction {
         @Override
         public float sampleValue(SamplerContext context, int blockX, int blockY, int blockZ) {
             PlateRaster raster = PlateRaster.current();
-            return raster == null ? 0.0F : raster.sampleElevation(blockX, blockZ);
+            if (raster == null) {
+                return 0.0F;
+            }
+            // Fade with altitude (Gaussian around sea level): the offset must
+            // only shift the surface near sea level, never make density
+            // positive hundreds of blocks up (floating-slab bug, B3.1 fix).
+            double dy = blockY - 63.0;
+            double fade = Math.exp(-(dy * dy) / (2.0 * 250.0 * 250.0));
+            double v = raster.sampleElevation(blockX, blockZ) * fade;
+            double clamped = Math.max(-0.25, Math.min(0.55, v));
+            return (float) clamped;
         }
     }
 }
