@@ -9,6 +9,7 @@ Detailed subsystem designs live in [`docs/design/`](design/):
 [World Simulation](design/WORLD_SIMULATION.md) ·
 [Oceans & Marine](design/OCEANS_AND_MARINE.md) ·
 [Agriculture](design/AGRICULTURE.md) ·
+[Player Interaction](design/PLAYER_INTERACTION.md) ·
 [Geology & Materials](design/GEOLOGY_AND_MATERIALS.md) ·
 [Gameplay Systems](design/GAMEPLAY_SYSTEMS.md) ·
 [Volcanoes, Earthquakes & Hazards](design/VOLCANOES_AND_HAZARDS.md) ·

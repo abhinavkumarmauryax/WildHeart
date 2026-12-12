@@ -135,6 +135,9 @@ only after terrain phases. Current focus is terrain/worldgen only.
 - [ ] Multi-scale runtime: global climate/season drift, regional basin/
       soil/vegetation/glacier updates, local budgeted materialisation,
       inactive-region time-accumulated catch-up on chunk load
+- [ ] Player-interaction inputs: excavation/groundwater exposure,
+      damming & flow rerouting, deforestation→erosion/habitat, mining
+      stability, construction drainage/runoff (PLAYER_INTERACTION.md §2)
 - [ ] Dynamic systems: river erosion/deposition, lake & groundwater
       levels, vegetation spread + succession, soil development/degradation,
       glacier advance/retreat + snowpack, wildlife populations/migration

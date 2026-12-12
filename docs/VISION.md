@@ -66,7 +66,14 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    evolving after creation** — river erosion/sedimentation, lake and
    groundwater levels, vegetation and ecological succession, soil
    development, glacier movement and snow, seasonal and long-term climate
-   variation, wildlife populations and migration — through a multi-scale
+   variation, wildlife populations and migration — and **player actions
+   feed directly into that simulation** (excavation exposes strata and
+   groundwater, dams reroute rivers, deforestation drives erosion and
+   habitat loss, mining undermines stability, construction alters
+   drainage), while individual generated objects (plates, rivers/basins,
+   climate regions, species, deposits) remain inspectable and editable
+   through Advanced interfaces with edits kept consistent with the
+   underlying simulation — through a multi-scale
    simulation (local detailed / regional simplified / global lightweight /
    inactive time-accumulated catch-up) implemented over hierarchical 2D
    grids and a staged, dependency-driven generation pipeline

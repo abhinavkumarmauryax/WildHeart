@@ -177,6 +177,16 @@ settings (changing seed/size/years afterwards regenerates, with a confirm):
 Individual plate properties are pre-creation only: once generated, the
 plate table is frozen and saved with the world (GEOLOGY §1.5).
 
+Beyond plates, the Advanced tab also lists and edits individual generated
+objects — rivers/reaches, lakes/wetlands, watersheds, climate regions,
+plant & animal species (density/population multipliers), and mineral
+deposits (grade/depth/on-off) — computed from the seed before creation.
+Edits store as a simulation override layer (deltas on the fields, baked
+into the generated datapack + `SavedData`), validated for physical
+consistency, and apply identically to generation and runtime; in-game, an
+inspector tool exposes the same editors over the synced registries.
+(PLAYER_INTERACTION.md §1)
+
 ## 4. Pre-creation flow (detailed)
 
 1. Player opens Create World; **Customize WildHeart** button (client mixin)
