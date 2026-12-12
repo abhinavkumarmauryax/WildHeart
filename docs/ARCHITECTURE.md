@@ -1,0 +1,162 @@
+# WildHeart — Architecture
+
+## 1. No new world type: modifying the default Overworld
+
+The player picks the vanilla **Default** world preset. WildHeart changes what
+that preset generates:
+
+- **`minecraft:overworld` noise settings override** — a datapack-loaded
+  replacement of the vanilla overworld `NoiseSettings` (density functions,
+  surface rules, sea level, default blocks, aquifers and cave settings). Mod
+  datapack JSON loads after vanilla, so the same IDs (`minecraft:overworld`)
+  get WildHeart's values while the preset itself stays vanilla.
+- **Biome source** — the overworld's multi-noise biome source is replaced with
+  a WildHeart climate layout. Vanilla biome IDs are kept (same
+  `minecraft:plains`, `minecraft:desert`, …) with overhauled parameters,
+  features and spawn settings, so structures and datapacks referencing vanilla
+  biomes keep working. New WildHeart biomes, where needed, are placed with
+  TerraBlender/Lithostitched injectors so they appear inside the default
+  preset too.
+- **Biome modifiers** (`neoforge:biome_modifier`, JSON) adjust vanilla biome
+  features/spawns without code.
+- **Lithostitched terrain injection** applies additional density-function
+  terrain shaping (its `anchored`/FastNoise density types) in a
+  datapack-compatible way.
+- Everything above is generated with NeoForge **datagen** providers
+  (`GatherDataEvent`) so JSON stays in sync with code constants.
+
+Why not a `ChunkGenerator` mixin or a custom preset? Because the requirement
+is *"just create a world"*. Data-driven overrides keep full datapack/Mod
+compatibility, keep worldgen inside vanilla's optimised noise pipeline, and
+avoid a separate world type entirely.
+
+## 2. Earth-systems model (worldgen)
+
+Worldgen climate/terrain fields (all seed-derived, low-frequency first):
+
+| Field | Source | Drives |
+|---|---|---|
+| Plate field | very-low-frequency noise ridges | mountain ranges, volcano lines, earthquake zones (later) |
+| Continentalness | vanilla-like, extended | oceans vs land, shelf/beach |
+| Erosion | vanilla-like | plains vs hills, river carving |
+| Ridge / peaks | vanilla-like + plate field | mountains, volcanoes |
+| Temperature | latitude-proxy (distance from "equator" line) + altitude lapse rate + continent/coast moderation | biome, surface rules, snow, vegetation |
+| Humidity | wind/coast/ocean proximity noise | biome, rivers/lakes, vegetation density |
+| Weirdness | vanilla | biome variants, cave character |
+
+- **Surface rules** choose top blocks by climate + geology: limestone plains,
+  marble outcrops, sand/gravel/clay by hydrology, soil types by climate,
+  snow/ice by temperature & season-independent altitude.
+- **Caves** start from tuned vanilla cheese/spaghetti + aquifers, then rock-
+  type banding (limestone cave systems behave differently from granite ones)
+  via density features (Lithostitched `density` feature type).
+- **Hydrology** — sea level, river/lake carving in the terrain density,
+  aquifer settings, beach/riverbed surface rules.
+- **Volcanoes** — cone landforms where plate ridges intersect "hotspot"
+  noise, built from density + a placed feature for crater/vent/lava.
+
+## 3. Gameplay systems (runtime)
+
+All runtime systems are **server-side, sampled, and cached**:
+
+- **Seasons engine** — a `SavedData` holds world day count. Season =
+  `floor(day / seasonLength) % 4` (configurable). Drives temperature offset,
+  foliage colour data synced to clients, crop growth modifiers, precipitation
+  type (rain vs snow) overrides, and day length.
+- **Custom day length** — `doDaylightCycle` is disabled for WildHeart worlds
+  and server time is advanced manually each tick by a season-dependent
+  fraction (stored as fractional time in `SavedData`). Sleep/sunrise handling
+  is bridged carefully; this is the riskiest system and gets its own spike.
+- **Temperature** — per-player value sampled every ~100 ticks: biome base
+  temperature + altitude lapse + season + time of day + weather − equipment/
+  shelter modifiers. Effects: slow drain/debuffs at extremes, HUD feedback.
+- **Wind** — global wind vector from slow noise over time + altitude factor.
+  Effects: particle drift, arrow/projectile drift (later), fire spread rate,
+  leaf/snow particles, sailing/flight feel (later).
+- **Hunger/survival** — food exhaustion multiplier from temperature, activity
+  and season; configurable to vanilla-like at the mildest preset.
+- **Progression** — material/climate gating of recipes as a later phase
+  (`neoforge:recipe_condition` / custom conditions driven by world settings).
+
+Sampling rule of thumb: **nothing scans the world per tick**. Per-player or
+per-chunk values are computed on intervals (≥ 20 ticks, typically 100),
+cached in maps/`SavedData`, and invalidated lazily.
+
+## 4. Customization: before creation first
+
+Three layers, in priority order:
+
+1. **Pre-creation screen (primary).** A **WildHeart** button added to the
+   vanilla Create World screen (client mixin into the create-world flow)
+   opens a [YACL](https://docs.isxander.dev/yet-another-config-lib) screen
+   with every setting, grouped: World (terrain amplitude, sea level, plate
+   activity, volcanoes, cave density…), Climate & Seasons (enabled, lengths,
+   temperature range, day-length variation…), Gameplay (wind strength,
+   temperature/hunger effects…), Performance (density budget presets).
+   On *Create*, the chosen profile is snapshotted:
+   - gameplay/climate settings → written for the new world and imported into
+     its `SavedData` on first load;
+   - **worldgen settings → a generated datapack is written into the new
+     world's `datapacks/` folder before the world is created**, so the
+     parameterized worldgen JSON is active for generation. This is the only
+     reliable way datapack-driven worldgen can honour pre-creation choices.
+2. **Mods-menu config screen** (YACL via NeoForge `IConfigScreenFactory`) —
+   same screen, for browsing defaults / client preferences.
+3. **Per-world config file** (`wildhearts-common.toml` via NeoForge
+   `ModConfigSpec`, synced) — the persisted, server-authoritative copy of a
+   world's settings; editable in-game where safe (terrain settings locked
+   once chunks exist, and labelled as such).
+
+Presets: *Vanilla-like*, *Realistic (default)*, *Extreme Earth*,
+*Performance*, plus fully custom. Every toggle has a performance note.
+
+## 5. Dependencies (26.3 / NeoForge) — policy & current decisions
+
+Rule: a library becomes a **hard dependency only if** it has a maintained
+NeoForge build for our exact Minecraft version, is stable enough to build a
+mod on, and earns its runtime cost. Dev uses `localRuntime`; players install
+it as a normal mod.
+
+| Library | Version pinned (target) | Status | Role |
+|---|---|---|---|
+| Lithostitched | 2.0.8 (NeoForge 26.3) | ✅ Adopt | Terrain injection, new density types, biome/feature injectors, worldgen modifiers |
+| TerraBlender | 26.3.0.0.9 | ✅ Adopt | Biome placement/blending inside the default preset |
+| YACL (YetAnotherConfigLib) | 3.9.7+26.3-neoforge | ✅ Adopt | All config/customization screens |
+| WorldWeaver | — | ⏸ Defer | Early/unstable upstream API; NeoForge builds unofficial. Re-evaluate when API stabilises |
+| BCLib | — | ⏸ Defer | NeoForge via unofficial port; upstream adds its own world type, against our constraint |
+
+Licence note: TerraBlender and YACL are LGPL-3 — used as external runtime
+dependencies (never shaded/bundled), which keeps that simple.
+
+## 6. Performance rules
+
+1. Worldgen stays in the **density-function pipeline**; avoid custom
+   `ChunkGenerator` subclasses and per-block Java in generation.
+2. Noise budget: low-frequency fields are sampled at coarse cell sizes;
+   every added density node must be justified. Target: chunk-gen time within
+   ~10–20% of vanilla at the default preset, measured with
+   `runGameTestServer`/timings before features ship.
+3. Runtime systems sample on intervals (see §3); no block scanning, no
+   per-tick biome lookups for all entities.
+4. Features are datapack-configured (`configured`/`placed_feature`) so their
+   counts are tunable and they early-out on conditions (biome, height,
+   temperature) before expensive placement.
+5. Client rendering additions (seasonal colours, wind particles) are
+   cosmetic-only, capped, and part of the Performance preset.
+6. Every system ships with an **off/mild/realistic** config level, defaulting
+   to a preset that keeps a vanilla-grade machine comfortable.
+
+## 7. Package layout (evolution of the template)
+
+```
+io.github.abhinavkumarmauryax.wildheart
+├── WildHeart.java            # @Mod entry, registries, config registration
+├── WildHeartClient.java      # client setup, config screen factory
+├── config/                   # ModConfigSpec definitions + profiles/presets
+├── worldgen/                 # datagen: noise settings, density fns, biomes,
+│                             #   surface rules, features
+├── gameplay/                 # seasons, temperature, wind, hunger systems
+├── registry/                 # blocks/items (rocks, soils, minerals)
+└── client/
+    └── screen/               # YACL customization screens (incl. pre-creation)
+```

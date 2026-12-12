@@ -1,0 +1,66 @@
+# WildHeart — Vision
+
+WildHeart is a Minecraft **26.3 / NeoForge** mod that simulates Earth's natural
+systems inside an ordinary vanilla Minecraft world — realistic in spirit, but
+not a literal replica of Earth.
+
+You create a normal world, on the default Overworld, exactly as you would in
+vanilla. WildHeart silently replaces how that world is generated and played:
+
+- **Tectonics & geography** — continents, mountain ranges, plate-boundary-like
+  ridges, erosion, plains, deserts, tundra, and other landforms shaped by
+  layered noise fields (plate, continental, erosion, ridge, temperature,
+  humidity, weirdness) instead of vanilla's terrain alone.
+- **Atmosphere & climate** — temperature, humidity, wind, weather, altitude
+  and latitude-like effects that vary by place and by season.
+- **Volcanoes** — volcanic landforms and, later, eruption events (ash, lava
+  flows, particle columns) at geologically plausible locations.
+- **Caves** — cave systems shaped by rock type and hydrology, not just
+  vanilla cheese/spaghetti noise.
+- **Hydrology** — oceans, rivers, lakes, aquifers, beaches and riverbeds
+  driven by sea level, erosion and rainfall/climate fields.
+- **Earth materials** — real-world substances missing from Minecraft
+  (e.g. **limestone**, **marble**, and the other fundamental rocks, soils and
+  minerals that make up Earth's crust), generated where geology puts them and
+  usable in building, crafting and progression.
+- **Biomes & vegetation** — overhauled vanilla biomes (not new dimensions):
+  climate-driven biome placement, suitable trees/plants per climate, seasonal
+  foliage, crop behaviour tied to temperature and season.
+- **Seasons** — a full seasonal cycle with real gameplay effects: temperature
+  shifts, snowfall/rain patterns, foliage colour, crop growth, water
+  freezing, and a **custom day–night cycle whose length varies by season**.
+- **Survival gameplay** — wind, temperature (hypothermia/heat), hunger (and
+  related survival pressures) that respond to season, biome, altitude,
+  weather, activity and equipment.
+- **New progression** — early-game progression reworked around materials and
+  environment: what you can make and where you can live depends on local
+  geology and climate.
+- **Extreme customizability** — every system above is tunable. The main entry
+  point is a **customization screen shown before world creation**, containing
+  all world-generation and gameplay settings, so a player sets up their world
+  exactly how they like it and then just plays. Settings also remain editable
+  later (in-game config) where they don't affect already-generated terrain.
+- **Performance first** — none of the above may compromise performance.
+  World generation stays data-driven (density functions), gameplay systems
+  run on slow sampling intervals with caching, and Java mixins are avoided
+  in hot paths wherever possible.
+
+## Hard constraints
+
+1. **No new world type and no new dimension.** The player creates a default
+   vanilla Overworld. WildHeart modifies the existing default world preset /
+   Overworld generation, keeping vanilla structures, biomes IDs and datapack
+   compatibility working wherever possible.
+2. **Performance is a feature.** Every system must justify its tick/worldgen
+   cost. Budgets and rules are defined in [ARCHITECTURE.md](ARCHITECTURE.md).
+3. **Customizable before creation.** The pre-creation customization screen is
+   the primary configuration surface — not buried config files.
+4. **Realistic, not Earth.** Systems are Earth-*like* (physics/geology/climate
+   inspired), tuned for Minecraft scale and fun, never a 1:1 Earth map.
+
+## Non-goals (for now)
+
+- No Nether/End overhaul (ragged later, if ever — the Overworld is the focus).
+- No literal Earth continent shapes.
+- No dependence on unstable libraries (see dependency policy in
+  [ARCHITECTURE.md](ARCHITECTURE.md)).

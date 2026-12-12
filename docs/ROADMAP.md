@@ -1,0 +1,71 @@
+# WildHeart — Roadmap
+
+Phased so every milestone is playable and performance-checked before the next.
+Nothing here adds a world type or a new dimension.
+
+## Phase 0 — Foundation ✅ / in progress
+- [x] NeoForge 26.3 MDK base (ModDevGradle, Java 25), build + server-load verified
+- [x] Vision / architecture / roadmap recorded (this folder)
+- [ ] Add Lithostitched, TerraBlender, YACL as dependencies (compile +
+      `localRuntime`); declare in `neoforge.mods.toml`; parity-check versions
+- [ ] Replace template example content with a clean skeleton
+      (registries in `registry/`, empty-but-wired datagen)
+- [ ] CI build (GitHub Actions already in repo)
+
+## Phase 1 — Config & customization platform
+- [ ] `config/` — full `ModConfigSpec` (`wildhearts-common.toml`): world,
+      climate/seasons, gameplay, performance groups + named presets
+      (Vanilla-like / Realistic / Extreme / Performance)
+- [ ] YACL screens: Mods-menu config screen; pre-creation **Customize**
+      button on the Create World screen (client mixin)
+- [ ] World-settings snapshot: on world create, write profile +
+      **generated worldgen datapack** into the new world; import gameplay
+      settings into per-world `SavedData`
+- [ ] First real content: **limestone & marble** block sets
+      (block, stairs, slab, polished/chiseled variants as appropriate),
+      items, lang, models/textures, mining tags, creative tabs
+
+## Phase 2 — Default Overworld override (terrain & climate prototype)
+- [ ] Datagen override of `minecraft:overworld` noise settings: extended
+      continental/erosion/ridge fields + plate field, temperature & humidity
+      fields, sea level, surface rules (geology + hydrology), tuned aquifers
+      and cave densities
+- [ ] Keep vanilla biome IDs; overhaul climate parameters via biome JSON +
+      biome modifiers; TerraBlender placement so layout blends seamlessly
+- [ ] Lithostitched terrain injection for rock banding by depth/plate field
+- [ ] Measure: chunk-gen time vs vanilla on fixed seeds; tune until within
+      budget (§6 of ARCHITECTURE)
+
+## Phase 3 — Earth materials & progression groundwork
+- [ ] Rock/soil/mineral sets: limestone, marble, granite, basalt, slate,
+      shale, sandstone/clay variants, topsoils — worldgen-placed by geology
+- [ ] Ore distribution rebased on depth + geology; early-game tool/material
+      progression rework behind config levels
+
+## Phase 4 — Climate gameplay (seasons, temperature, wind, hunger)
+- [ ] Seasons engine (`SavedData`): season cycle, temperature offsets,
+      precipitation type, foliage colours, crop modifiers, freezing
+- [ ] Custom day–night cycle: seasonal day length (manual time advance),
+      sleep bridging — own spike with tests before enabling by default
+- [ ] Per-player temperature + wind systems (sampled, cached), HUD feedback,
+      hunger/exhaustion modifiers
+
+## Phase 5 — Biomes & vegetation overhaul
+- [ ] Climate-true trees/plants per biome, seasonal leaf colours affecting
+      block colours on client, dead/snowy seasonal variants
+- [ ] Rivers/lakes/beaches refinement, cave-biome character by rock type
+
+## Phase 6 — Volcanoes & dynamic events
+- [ ] Volcanic cones/vents (density + placed features), lava flows
+- [ ] Eruption events (particles, ash fall, block changes) sampled and
+      budget-capped; plate-boundary features
+
+## Phase 7 — Polish, presets, compatibility
+- [ ] Preset tuning passes with timings on low-end targets
+- [ ] Datapack/mod compatibility pass (structures, biome tags, other mods'
+      biomes via TerraBlender/Lithostitched hooks)
+- [ ] Docs: in-game help, wiki pages per system, config reference
+
+## Explicitly deferred
+- WorldWeaver / BCLib adoption (revisit when stable & NeoForge-official)
+- Nether/End changes, new dimensions, literal-Earth maps

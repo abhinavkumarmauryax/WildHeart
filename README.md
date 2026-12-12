@@ -2,6 +2,15 @@
 
 A Minecraft **26.3** mod for [NeoForge](https://neoforged.net/), by **abhinavkumarmauryax**.
 
+WildHeart simulates Earth's tectonic, geographic, atmospheric, volcanic, cave and
+hydrological systems — plus seasons, wind, temperature and hunger — inside an
+ordinary vanilla world: **no new world type, no new dimension**, just create a
+default world and play. It is extremely customizable (starting with a
+customization screen before world creation), adds real-world materials missing
+from Minecraft (limestone, marble, …), and is built performance-first.
+
+Design docs: [Vision](docs/VISION.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+
 Built on the official NeoForge MDK for 26.3 (ModDevGradle). The example block, item,
 creative tab, and config from the template are kept as a starting point — replace or
 delete them in `WildHeart.java` as the mod grows.
