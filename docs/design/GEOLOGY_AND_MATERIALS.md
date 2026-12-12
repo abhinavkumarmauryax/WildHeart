@@ -94,7 +94,7 @@ Realistic geological traits (generated in Earth-like ranges):
 | Plate (lithosphere) age | Ma; oceanic density/thickness/depth grow with age (cooling lithosphere subsides & densifies) | seafloor depth, subduction polarity, arc behaviour |
 | Composition | felsic (granite/gneiss basement + sediments) vs mafic (basalt/gabbro) | rock strata, ores (§2) |
 | Basement elevation | derived from type/thickness/density/age (isostasy-flavoured) | continent vs ocean floor baseline |
-| Velocity | direction + speed (cm/yr, map-scaled in-sim) | boundary type & rates over `geologicalYears` |
+| Velocity | direction (seeded) + speed from §1.1.3 (Earth-like cm/yr, map-scaled in-sim) | boundary type & rates over `geologicalYears` |
 | Rigidity/strength | derived from age/thickness/composition | sharp ranges vs broad plateaus |
 
 Minecraft-specific simulation traits:
@@ -127,6 +127,34 @@ chosen, then grown through neighbours until cumulative continental area
 plate's `continentalFraction` is then mostly near 0 or 1, with mixed
 plates at margins — as on Earth. Advanced-tab edits (§CONFIG) may override
 the result; the UI then shows the *effective* percentage.
+
+#### 1.1.3 Plate movement speed model
+
+Earth-like by default, adjustable in Advanced settings:
+
+- **`plateSpeedAverage`** (Advanced): the global average plate speed in
+  cm/yr, **default 4.0 cm/yr** (Earth's plates mostly move 2–10 cm/yr;
+  proposed range 0–12). The high-level `geologicalActivity` preset scales
+  it effectively (Low ×0.5 / Normal ×1.0 / High ×1.5, proposed).
+- **Individual plates scatter around that average**: each plate's speed is
+  `clamp(average × jitter × geologicalFactor, 0, 15 cm/yr)` where
+  `jitter` is a seeded slight random factor (~0.7–1.3) and
+  `geologicalFactor` (mean ≈1.0) is computed from the plate's own traits:
+  - crust type: oceanic plates faster (×~1.25), continental slower
+    (×~0.75), interpolated by continental fraction — slab pull vs
+    continental drag/anchoring;
+  - age: older oceanic lithosphere is colder/denser ⇒ stronger slab pull
+    (×0.85 young → ×1.2 old); continental age effect mild;
+  - thickness: thicker lithosphere drags more (× clamped ~0.85–1.15).
+- **Direction** is generated per plate (seeded); both speed and direction
+  are individually editable per plate in the Advanced tab (manual values
+  replace the computed ones for that plate).
+- **Simulation conversion:** cm/yr × `geologicalYears` converted at a fixed
+  abstract map scale (proposed 1 block = 10 km, calibration constant of
+  the sim, tuned with playtests): at defaults (4 cm/yr, 1B years) a typical
+  plate drifts ~4000 blocks — world-scale, as intended. Longer spans move
+  seeds beyond the finite square (clipped at rasterise, §1.5) and
+  deformation saturates at equilibrium.
 
 ### 1.2 Boundary classification & terrain effects
 
