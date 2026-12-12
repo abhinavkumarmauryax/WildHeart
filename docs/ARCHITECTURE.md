@@ -123,18 +123,25 @@ Presets: *Vanilla-like*, *Realistic (default)*, *Extreme Earth*,
 Rule: a library becomes a **hard dependency only if** it has a maintained
 NeoForge build for our exact Minecraft version, is stable enough to build a
 mod on, and earns its runtime cost. Dev uses `localRuntime`; players install
-it as a normal mod.
+it as a normal mod. **Libraries are never bundled, shaded, or jar-in-jar
+embedded into WildHeart** — they are declared dependencies that users
+download externally (see [DEPENDENCIES.md](DEPENDENCIES.md) for the verified
+requirements of each one). This keeps licensing clean (WildHeart is
+All Rights Reserved; libraries keep their own licenses) and avoids
+licence/linkage issues from embedding other authors' code.
 
 | Library | Version pinned (target) | Status | Role |
 |---|---|---|---|
 | Lithostitched | 2.0.8-neoforge-26.3 | ✅ Adopt | Terrain injection (`wrap_noise_router` on `ridges`/`temperature`/… — 26.3 router fields verified against the game jar), new density types, biome/feature injectors, worldgen modifiers |
 | TerraBlender | 26.3.0.0.9 | ✅ Adopt | Biome placement/blending inside the default preset |
-| YACL (YetAnotherConfigLib) | 3.9.7+26.3-neoforge | ✅ Adopt | All config/customization screens |
+| YACL (YetAnotherConfigLib) | 3.9.7+26.3-neoforge (modId `yet_another_config_lib_v3`) | ✅ Adopt | All config/customization screens (client-side declaration) |
 | WorldWeaver | — | ⏸ Defer | Early/unstable upstream API; NeoForge builds unofficial. Re-evaluate when API stabilises |
 | BCLib | — | ⏸ Defer | NeoForge via unofficial port; upstream adds its own world type, against our constraint |
 
-Licence note: TerraBlender and YACL are LGPL-3 — used as external runtime
-dependencies (never shaded/bundled), which keeps that simple.
+Licence note: TerraBlender and YACL are LGPL — used as external runtime
+dependencies (never shaded/bundled), which keeps that simple. Full verified
+requirements, version ranges and side declarations:
+[DEPENDENCIES.md](DEPENDENCIES.md).
 
 ## 6. Performance rules
 

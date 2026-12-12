@@ -74,8 +74,10 @@ included in the jar automatically.
 
 ## License
 
-All Rights Reserved (placeholder from the MDK — set `mod_license` in
-`gradle.properties` to your chosen license before publishing).
+**All Rights Reserved** — Copyright (c) 2026 abhinavkumarmauryax. See
+[LICENSE](LICENSE). Third-party libraries are used as external
+dependencies only (never bundled into this mod) and remain under their
+own licenses — see [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ## Resources
 
