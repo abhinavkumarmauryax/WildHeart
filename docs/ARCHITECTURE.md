@@ -196,6 +196,10 @@ requirements, version ranges and side declarations:
 
 1. Worldgen stays in the **density-function pipeline**; avoid custom
    `ChunkGenerator` subclasses and per-block Java in generation.
+   Optimisations must preserve geological consistency (scientific
+   plausibility first): terrain, surface rocks, caves and (§ later) ores
+   sample the *same* precomputed plate/boundary/fault fields — runtime
+   shortcuts may not invent geography that contradicts the simulation.
 2. Noise budget: low-frequency fields are sampled at coarse cell sizes;
    every added density node must be justified. Target: chunk-gen time within
    ~10–20% of vanilla at the default preset, measured with

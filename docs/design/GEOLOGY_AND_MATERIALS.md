@@ -172,12 +172,66 @@ Terrain reads these fields (custom density functions, §1.3):
 | Setting | Effect |
 |---|---|
 | Continental plate interior | high base elevation, granite basement, wide plains/mountains by erosion noise |
-| Oceanic plate interior | deep ocean floor, basalt crust |
+| Oceanic plate interior | deep ocean floor, basalt crust (depth by plate age, §1.1.1) |
 | Convergent oceanic→continental | coastal mountain range at boundary, **volcanic arc** offset onto the overriding plate, trench on the oceanic side |
 | Convergent continental↔continental | broad high ranges/plateau (Himalaya-like) |
 | Divergent | rift valley (depression) with basalt rift hills |
 | Transform | straight fault valley + offset ridges |
 | Hotspots (few per world) | isolated volcano cone/island, independent of plates |
+
+#### 1.2.1 Automatic boundary classification
+
+Every boundary segment is classified **automatically** from the two
+plates' relative velocity decomposed against the boundary normal
+(*convergent* approach rate, *divergent* separation rate, *transform*
+along-strike rate) and their crust/density/age polarity. The stored raster
+keeps the continuous rates, not just the label; classification is
+re-evaluated each simulation step (boundaries migrate) and the final
+classification is saved with the world.
+
+| Class | Subtype (by crust & polarity) | Geological consequences |
+|---|---|---|
+| Convergent | Oceanic(old/dense) subducts under continental | Trench, accretionary coastal range at the margin, **volcanic arc** offset onto the continent, forearc/back-arc basins, thrust fault system (§1.2.2) |
+| Convergent | Young buoyant oceanic meets continental | Poorly subducting: accretionary coastal ranges, possible obducted basalt slices (ophiolite terrain, later content) |
+| Convergent | Oceanic–oceanic | Older/denser plate subducts: trench + **island volcanic arc**, forearc |
+| Convergent | Continental–continental | Neither subducts: crustal thickening, high plateau + broad ranges, suture zone along the seam |
+| Divergent | Oceanic–oceanic | Mid-ocean ridge: elevated basalt ridge + axial rift valley, new crust (age 0 at ridge, increasing away), transform **fracture zones** offsetting the ridge |
+| Divergent | Continental–continental | Rift valley with paired normal faults, horst-and-graben, lakes/sediment basins |
+| Divergent | Mixed | Marginal ridge→rift transition |
+| Transform | Any pairing, strike-slip dominant | Master strike-slip fault (§1.2.2), linear fault valley, small pressure ridges; oceanic fracture zones where transforms offset ridges |
+| Oblique | Mixed normal+tangential rates | Combined consequences (e.g. oblique subduction: trench/arc + strike-slip faults) |
+
+#### 1.2.2 Fault systems
+
+Faults are generated from the boundary classification and accumulated
+stress during the pre-creation simulation, rasterised as fault polylines
+into the same cached fields (type, throw rate, strike per cell) — so
+terrain, valleys and underground geology stay consistent (scientific
+plausibility over per-chunk fakery):
+
+- **Reverse/thrust faults** — at convergent margins: range-front thrust
+  sheets stacking the accretionary wedge; foreland thrusts ahead of
+  continental collision ranges; the subduction megathrust offshore
+  (influences trench-slope structure and later mineralisation).
+- **Normal faults** — flanking divergent rifts (graben-bounding), tensional
+  settings behind volcanic arcs (back-arc extension), and hotspot flanks;
+  produce scarps whose throw accumulated over `geologicalYears`, softened
+  by the erosion pass.
+- **Strike-slip faults** — transform boundaries; terrain detail (ridges,
+  drainage) is laterally offset across the trace in the detail layer.
+- **Rift systems** — propagating rifts that taper beyond their tips,
+  linked graben segments, eventual failed arms (aulacogens) preserved as
+  sedimentary basins.
+- **Fracture zones** — oceanic transforms extending beyond ridge segments
+  into the adjacent plates as long linear basement features.
+- **Radial dike swarms** — around hotspots: radial basalt dike traces
+  (underground basalt walls, surface fissure hints).
+
+Effects: elevation steps/scarps and range-front cliffs in terrain;
+fractured-rock bands along traces (cave-prone, §5); preferential mineral
+pathways along faults for the ore phase (§4); basin-bounding structure for
+sedimentary rock country (§2). Final fault traces are stored in the saved
+geological configuration (SavedData summary, §1.5) for later systems.
 
 ### 1.3 How generation samples it (performance)
 

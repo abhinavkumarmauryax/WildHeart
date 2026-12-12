@@ -114,12 +114,19 @@ vanilla. WildHeart silently replaces how that world is generated and played:
 4. **Terrain first.** Gameplay simulation (wind, hunger, temperature, seasons)
    is deferred until terrain/worldgen is in place; designing it now, building
    it later.
-5. **Finite & precomputed.** A WildHeart world has a fixed size (world border,
+5. **Scientific plausibility first.** WildHeart uses physically grounded
+   geological models and documented approximations (seafloor depth–age
+   relations, isostatic elevation from crust thickness/density, slab-pull
+   scaling, erosional equilibrium, realistic boundary/fault mechanics).
+   Performance optimisations must preserve geological consistency: terrain,
+   rocks, caves and ores all sample the *same* simulated fields — no
+   disconnected per-chunk fakery where it would contradict the geology.
+6. **Finite & precomputed.** A WildHeart world has a fixed size (world border,
    default 8000, min 4000). Its plate layout and derived fields are fully
    calculated at creation time from the seed + settings and stored in that
    world's generated datapack; generation then samples precomputed fields
    instead of inventing geography on the fly.
-4. **Realistic, not Earth.** Systems are Earth-*like* (physics/geology/climate
+7. **Realistic, not Earth.** Systems are Earth-*like* (physics/geology/climate
    inspired), tuned for Minecraft scale and fun, never a 1:1 Earth map.
 
 ## Non-goals (for now)
