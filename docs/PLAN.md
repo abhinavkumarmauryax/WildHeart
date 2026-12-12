@@ -35,12 +35,15 @@ systems after v1.
   to temp dir + WorldLoader reload; profile also written to SavedData
 - Verify: client smoke (user), server ignores YACL
 
-## B3 — Plates & DEM v1
+## B3 — Plates & DEM v1 ✅
 - Domain-warped plate layout from seed (traits auto-assigned, 35% crust),
   raster build (thread-safe bounded cache), `wildheart:plate_elevation`
-  marker density reading installed profile; DEM-first base terrain via
-  noise-settings override (plate fields × vanilla detail, channel-damped)
-- Land-seeking spawn on first load
+  marker density reading installed profile, wrapped onto final_density
+  (plate elevation bias + boundary convergence/rift effects on vanilla base;
+  full DEM replacement + channel conditioning in B4)
+- Land-seeking spawn on first load (expanding-ring search)
+- Verified: fixed-seed dedicated runs ×2 — identical plate hash
+  (70600b6e1acf4a8a @ seed 12345) and identical spawn (96,340,-42)
 
 ## B4 — Drainage & climate fields v1
 - Priority-flood conditioning + channel burning → flow accumulation,

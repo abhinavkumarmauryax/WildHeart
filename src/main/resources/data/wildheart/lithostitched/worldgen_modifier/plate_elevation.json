@@ -1,0 +1,19 @@
+{
+  "type": "lithostitched:wrap_noise_router",
+  "priority": 1000,
+  "dimension": "minecraft:overworld",
+  "target": "final_density",
+  "wrapper_function": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "lithostitched:wrapped_marker"
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "wildheart:plate_elevation"
+      },
+      "right": 0.35
+    }
+  }
+}

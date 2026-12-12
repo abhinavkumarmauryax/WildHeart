@@ -22,7 +22,8 @@ public class WorldProfileData extends SavedData {
             Codec.INT.optionalFieldOf("world_border_size", 8000).forGetter(d -> d.worldBorderSize),
             Codec.DOUBLE.optionalFieldOf("half_size", 4000.0).forGetter(d -> d.halfSize),
             Codec.DOUBLE.optionalFieldOf("equator_offset", 0.0).forGetter(d -> d.equatorOffset),
-            Codec.DOUBLE.optionalFieldOf("max_latitude", 60.0).forGetter(d -> d.maxLatitude)
+            Codec.DOUBLE.optionalFieldOf("max_latitude", 60.0).forGetter(d -> d.maxLatitude),
+            Codec.LONG.optionalFieldOf("seed", 0L).forGetter(d -> d.seed)
     ).apply(i, WorldProfileData::new));
 
     public static final SavedDataType<WorldProfileData> TYPE = new SavedDataType<>(
@@ -34,20 +35,22 @@ public class WorldProfileData extends SavedData {
     private double halfSize;
     private double equatorOffset;
     private double maxLatitude;
+    private long seed;
 
     private static volatile WorldProfileData installed;
 
     public WorldProfileData() {
-        this(false, 8000, 4000.0, 0.0, 60.0);
+        this(false, 8000, 4000.0, 0.0, 60.0, 0L);
     }
 
     public WorldProfileData(boolean borderApplied, int worldBorderSize, double halfSize,
-                            double equatorOffset, double maxLatitude) {
+                            double equatorOffset, double maxLatitude, long seed) {
         this.borderApplied = borderApplied;
         this.worldBorderSize = worldBorderSize;
         this.halfSize = halfSize;
         this.equatorOffset = equatorOffset;
         this.maxLatitude = maxLatitude;
+        this.seed = seed;
     }
 
     public static void install(WorldProfileData data) {
@@ -56,6 +59,17 @@ public class WorldProfileData extends SavedData {
 
     public static WorldProfileData installed() {
         return installed;
+    }
+
+    public long getSeed() {
+        return this.seed;
+    }
+
+    public void setSeedIfUnset(long seed) {
+        if (this.seed == 0L && seed != 0L) {
+            this.seed = seed;
+            this.setDirty(true);
+        }
     }
 
     public boolean isBorderApplied() {
