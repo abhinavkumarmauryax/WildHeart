@@ -93,9 +93,10 @@ cached in maps/`SavedData`, and invalidated lazily.
 
 Three layers, in priority order:
 
-1. **Pre-creation screen (primary).** A **WildHeart** button added to the
-   vanilla Create World screen (client mixin into the create-world flow)
-   opens a [YACL](https://docs.isxander.dev/yet-another-config-lib) screen
+1. **Pre-creation screen (primary).** A **WildHeart** button added **next to
+   the world-type button** on the vanilla Create World screen (client mixin
+   into the create-world flow) opens a
+   [YACL](https://docs.isxander.dev/yet-another-config-lib) screen
    with every setting, grouped: World (terrain amplitude, sea level, plate
    activity, volcanoes, cave density…), Climate & Seasons (enabled, lengths,
    temperature range, day-length variation…), Gameplay (wind strength,
@@ -126,7 +127,7 @@ it as a normal mod.
 
 | Library | Version pinned (target) | Status | Role |
 |---|---|---|---|
-| Lithostitched | 2.0.8 (NeoForge 26.3) | ✅ Adopt | Terrain injection, new density types, biome/feature injectors, worldgen modifiers |
+| Lithostitched | 2.0.8-neoforge-26.3 | ✅ Adopt | Terrain injection (`wrap_noise_router` on `ridges`/`temperature`/… — 26.3 router fields verified against the game jar), new density types, biome/feature injectors, worldgen modifiers |
 | TerraBlender | 26.3.0.0.9 | ✅ Adopt | Biome placement/blending inside the default preset |
 | YACL (YetAnotherConfigLib) | 3.9.7+26.3-neoforge | ✅ Adopt | All config/customization screens |
 | WorldWeaver | — | ⏸ Defer | Early/unstable upstream API; NeoForge builds unofficial. Re-evaluate when API stabilises |

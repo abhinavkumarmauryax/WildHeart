@@ -3,6 +3,13 @@
 Phased so every milestone is playable and performance-checked before the next.
 Nothing here adds a world type or a new dimension.
 
+**Current focus: terrain only** (custom terrain, biomes, trees, geological
+composition, world-generation rules + first earth materials). Gameplay
+simulation — wind, hunger, temperature, seasons — is designed in
+`docs/design/` but deferred until terrain is in place. Customization:
+extensive pre-creation configuration via a button **next to the world-type
+button** on the Create World screen.
+
 ## Phase 0 — Foundation ✅ / in progress
 - [x] NeoForge 26.3 MDK base (ModDevGradle, Java 25), build + server-load verified
 - [x] Vision / architecture / roadmap recorded (this folder)
@@ -42,7 +49,10 @@ Nothing here adds a world type or a new dimension.
 - [ ] Ore distribution rebased on depth + geology; early-game tool/material
       progression rework behind config levels
 
-## Phase 4 — Climate gameplay (seasons, temperature, wind, hunger)
+## Phase 4 — Climate gameplay (seasons, temperature, wind, hunger) ⏸ DEFERRED
+
+Designed (`docs/design/SEASONS_AND_TIME.md`, `GAMEPLAY_SYSTEMS.md`); build
+only after terrain phases. Current focus is terrain/worldgen only.
 - [ ] Seasons engine (`SavedData`): season cycle, temperature offsets,
       precipitation type, foliage colours, crop modifiers, freezing
 - [ ] Custom day–night cycle: seasonal day length (manual time advance),

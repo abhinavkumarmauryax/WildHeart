@@ -45,6 +45,22 @@ vanilla. WildHeart silently replaces how that world is generated and played:
   run on slow sampling intervals with caching, and Java mixins are avoided
   in hot paths wherever possible.
 
+## Established requirements (binding)
+
+1. **Earth simulation** — oceans, continents, tectonics, geography, atmosphere,
+   volcanism, caves, hydrology, and other natural systems.
+2. **Independent world generation** — custom terrain, biomes, trees,
+   geological composition, and world-generation rules (WildHeart's own rules,
+   generated inside the default world — see constraint 1 below).
+3. **Custom content** — blocks, items, and materials representing real-world
+   substances missing from Minecraft (limestone, marble, …).
+4. **Gameplay simulation — later.** Wind, hunger, temperature, seasons and
+   seasonal effects are designed (see `docs/design/`) but **deferred**:
+   current development focus is **terrain only**.
+5. **Customization** — extensive pre-world-creation configuration through a
+   customization button placed **next to the world-type button** on the
+   Create World screen.
+
 ## Hard constraints
 
 1. **No new world type and no new dimension.** The player creates a default
@@ -54,7 +70,11 @@ vanilla. WildHeart silently replaces how that world is generated and played:
 2. **Performance is a feature.** Every system must justify its tick/worldgen
    cost. Budgets and rules are defined in [ARCHITECTURE.md](ARCHITECTURE.md).
 3. **Customizable before creation.** The pre-creation customization screen is
-   the primary configuration surface — not buried config files.
+   the primary configuration surface — not buried config files. Its button
+   sits **next to the world-type button** on the Create World screen.
+4. **Terrain first.** Gameplay simulation (wind, hunger, temperature, seasons)
+   is deferred until terrain/worldgen is in place; designing it now, building
+   it later.
 4. **Realistic, not Earth.** Systems are Earth-*like* (physics/geology/climate
    inspired), tuned for Minecraft scale and fun, never a 1:1 Earth map.
 
