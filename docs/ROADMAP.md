@@ -40,7 +40,8 @@ button** on the Create World screen.
 
 ## Phase 2 — Default Overworld override (terrain & climate prototype)
 - [ ] Finite world first: `worldBorderSize` (text input, default 8000,
-      min 4000) → plate layout calculated at create time (min 13 plates at
+      min 4000) → plate layout calculated at create time, all values
+      derived reproducibly from the world seed (min 13 plates at
       4000, area-scaled) and embedded in the generated datapack; custom
       density functions (`wildheart:plate_elevation` / `plate_boundary`)
       sampling a cached raster O(1) — plates first integrated over
@@ -60,6 +61,9 @@ button** on the Create World screen.
 - [ ] Keep vanilla biome IDs; overhaul climate parameters via biome JSON +
       biome modifiers; TerraBlender placement so layout blends seamlessly
 - [ ] Lithostitched terrain injection for rock banding by depth/plate field
+- [ ] Other plate arrangement methods after the Domain-Warped default:
+      Biased Flood-Fill/Frontier Growth, Noise-Perturbed Voronoi,
+      Particle/Clustered Convection (same traits/simulation around each)
 - [ ] Measure: chunk-gen time vs vanilla on fixed seeds; tune until within
       budget (§6 of ARCHITECTURE)
 

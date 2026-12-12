@@ -65,7 +65,12 @@ Worldgen climate/terrain fields (all seed-derived, low-frequency first):
 ### 2.1 Finite world & precomputation
 
 The world is finite (`worldBorderSize`, default 8000, min 4000). At Create
-time the client calculates the full plate layout from seed + profile
+time the client calculates the full plate layout from seed + profile —
+**everything derives deterministically from the world seed** (dedicated
+seeded RNG streams per subsystem, sim-versioned; GEOLOGY §1.0). Initial
+plate arrangement uses **Domain-Warped Fractal Noise** by default (first
+implemented; flood-fill, perturbed-Voronoi and particle-convection methods
+follow later),
 (GEOLOGY_AND_MATERIALS §1: `plates = max(13, round(13 × (size/4000)²))`)
 and embeds it in the generated datapack; custom density-function types then
 sample a cached raster of plate/boundary fields in O(1) per sample.

@@ -13,7 +13,48 @@ world border. Because the
 world is finite and every feature is Earth-like, its geography is
 **calculated before creation** instead of being improvised from noise:
 
+### 1.0 Reproducibility contract
+
+**A WildHeart world is fully reproducible: every value revolves around the
+world seed.** Plate seeds, shapes, velocities, boundary histories, climate
+parameters, hotspots — all derive deterministically from
+`worldSeed × settings × simVersion`. Rules that guarantee it:
+
+- Dedicated RNG streams per subsystem (plates, warp noise, velocities,
+  climate, hotspots), seeded by hashing the world seed with a per-stream
+  constant — never `Math.random`, never iteration order of hash maps
+  (plates always processed in ID order).
+- Assignment-critical maths avoids platform-varying transcendentals
+  (`StrictMath` or integer hash noise), and results are quantised into the
+  sim raster, so client and server build the identical planet.
+- Bumping `simVersion` (algorithm change) may change the planet for a given
+  seed — that's a deliberate, documented migration, like a datapack change.
+
 ### 1.1 Plate layout generation (at Create time)
+
+**Initial arrangement method — default (first implemented):
+Domain-Warped Fractal Noise.** Plate seed points are placed first (§1.1
+below); a cell's plate is then the nearest seed to its **domain-warped
+position** `p′ = p + warpStrength × fBmWarp(p)`, where `fBmWarp` is
+multi-octave value noise domain-warped once more (q = fBm(p), offset =
+fBm(p + q)), scaled relative to mean plate spacing (default ≈0.35×, an
+Advanced-tab parameter). Borders curve and swirl instead of running
+straight: bays, peninsulas, island arcs and blended basins emerge, while
+plate identity stays clean for the simulation (seeds drift during
+`geologicalYears` integration and regions follow, §1.5).
+
+Deferred methods (added later as `plateArrangement` options, same seeds/
+traits/simulation around them):
+
+- **Biased Flood-Fill / Frontier Growth** — multi-source Dijkstra expansion
+  from seed cells over the sim raster with noise/random-weighted priority
+  cost: organic branching shapes, narrow necks.
+- **Noise-Perturbed 2D Voronoi** — nearest-seed lookup with a smaller
+  2D-noise offset: jagged borders, clean ownership (closest cousin of the
+  default; mainly a straighter-edged style choice).
+- **Particle / Clustered Convection** — plates as particle/cell clusters
+  advected by a mantle-convection flow field: crust drifts, collides,
+  piles up and splits dynamically. Most complex; last.
 
 From the world seed + settings, the client computes (deterministic RNG) the
 plates' **initial** layout at time −`geologicalYears`, then simulates their

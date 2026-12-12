@@ -52,7 +52,10 @@ vanilla. WildHeart silently replaces how that world is generated and played:
    simulated over a configurable span of geological time (`geologicalYears`,
    a numeric input in **actual years** — millions/billions supported,
    slider 0–10 billion, **default 1 billion years** — in the customization
-   menu)
+   menu; initial plate arrangement defaults to **Domain-Warped Fractal
+   Noise** (flood-fill, perturbed-Voronoi and particle-convection methods
+   follow later), and **every value derives reproducibly from the world
+   seed**)
    **before world creation**; plate movement then **stops permanently** —
    geography is fixed history once the world exists, never changing during
    gameplay. Plates carry realistic geological properties (continental/

@@ -64,7 +64,9 @@ formatted display (e.g. `1,000,000,000 years (1.0 billion)`); **slider
 0–10,000,000,000**, **default 1,000,000,000** — pre-creation only; plates
 frozen after creation. Simulation steps are capped (~200) with step size
 scaling to the span, so cost is independent of the year count ·
-`continentalPercent` 0–100 (default **35**; oceanic = 100 − value, shown
+`plateArrangement` {Domain-Warped Noise (default, first implemented),
+Biased Flood-Fill, Noise-Perturbed Voronoi, Particle Convection}
+(deferred methods appear when shipped) · `continentalPercent` 0–100 (default **35**; oceanic = 100 − value, shown
 live; area-weighted target assigned by geological rules, GEOLOGY §1.1.2;
 extremes warned, not forbidden) · `continentClustering`
 {Clustered, Mixed, Scattered} (default Mixed) · `geologicalActivity`
