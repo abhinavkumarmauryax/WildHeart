@@ -83,8 +83,12 @@ worlds normalise latitude, CLIMATE_MODEL §1) · `equatorMode` {seed, fixed-0} �
 0.5–2.0 · `aquiferWetness` 0–1 · `volcanoDensity` 0–2 · `oreRichness`
 0.5–2.0 · `riverCarve` 0–1.5
 
-**Seasons & time (per-world)**
-`seasonsEnabled` bool · `seasonLengthDays` 3–30 · `dayLengthVariation` bool ·
+**Seasons & time / Calendar (per-world)**
+`seasonsEnabled` bool · `dayLengthTicks` 6000–96000 (default 24000 =
+vanilla; game ticks per calendar day) · `yearLengthDays` default 28 ·
+per-season durations (default 7 each, Advanced override; year = sum) ·
+`seasonTransitionDays` 0–14 (default 3; lerp window, 0 = instant) ·
+`dayLengthVariation` bool ·
 `summerDayFraction` 0.5–0.65 / `winterDayFraction` 0.3–0.5 ·
 `seasonTempAmplitude` 0–8 °C · `hemisphereFlip` bool (default on)
 

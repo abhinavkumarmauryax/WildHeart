@@ -61,8 +61,10 @@ keeps frozen/hot vanilla biomes sensible before the Phase-2 field exists.
 
 ## 4. Vegetation & crops
 
-- **Crops**: NeoForge crop-grow events (verify exact 26.3 event names at
-  implementation) consult cached season + sampled temperature at the crop's
+- **Crops**: full suitability model in [AGRICULTURE.md](AGRICULTURE.md)
+  (soil × season × water × nutrients, rotation/degradation, breeding).
+  Mechanism summary: NeoForge crop-grow events (verify exact 26.3 event
+  names at implementation) consult cached season + sampled temperature at the crop's
   chunk (chunk-level cache refreshed on season change, not per-grow):
   winter ≤0 °C outdoors → paused; summer warm+water-adjacent → bonus;
   soil type (§3 of GEOLOGY) present → small bonus. Event cost is one map

@@ -7,6 +7,8 @@ Detailed subsystem designs live in [`docs/design/`](design/):
 [Ecosystems & Soils](design/ECOSYSTEMS_AND_SOILS.md) ·
 [Caves & Underground](design/CAVES_AND_UNDERGROUND.md) ·
 [World Simulation](design/WORLD_SIMULATION.md) ·
+[Oceans & Marine](design/OCEANS_AND_MARINE.md) ·
+[Agriculture](design/AGRICULTURE.md) ·
 [Geology & Materials](design/GEOLOGY_AND_MATERIALS.md) ·
 [Gameplay Systems](design/GAMEPLAY_SYSTEMS.md) ·
 [Volcanoes, Earthquakes & Hazards](design/VOLCANOES_AND_HAZARDS.md) ·

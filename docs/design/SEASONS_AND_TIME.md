@@ -28,6 +28,16 @@ WildHeart therefore owns *how fast* `dayTime` advances, never its meaning:
 - Each server tick, the seasons engine advances a **fractional clock** and
   calls `setDayTime(round(fractional))` when the integer changes. This is the
   same cost class as the vanilla daylight handler it replaces.
+- **Calendar (independent of vanilla day length):** the clock's rate is set
+  by `dayLengthTicks` — game ticks per full calendar day (default 24000 =
+  vanilla, proposed range 6000–96000, Advanced/main setting). The calendar
+  also defines `yearLengthDays` (default 28), split into per-season
+  durations (default 7 days each; individually overridable in Advanced),
+  and `seasonTransitionDays` (default 3, range 0–14): seasonal values
+  (temperature offset, day fraction) **lerp across the transition window**
+  centred on each season boundary instead of switching abruptly (0 =
+  instant). Every other system (climate drift, glaciers, migration,
+  hazards) keys its timing to this calendar, never to raw vanilla time.
 - An absolute day counter (`absoluteDay`, in `SavedData`) increments whenever
   the clock wraps past midnight, and when players sleep through to morning.
   Season derives from `absoluteDay`, never from `dayTime` alone (which repeats
@@ -35,9 +45,14 @@ WildHeart therefore owns *how fast* `dayTime` advances, never its meaning:
 
 ## 2. Seasonal day length (the custom cycle)
 
-Total ticks per day stay 24000 (24h), but the **split between day and night
-changes by season** — summer days are longer *and slower*, winter days
-shorter *and quicker*:
+A calendar day always maps onto the full vanilla `dayTime` range
+(0–23999) at a rate set by `dayLengthTicks` (§1), but the **split between
+day and night changes by season** — summer days are longer *and slower*,
+winter days shorter *and quicker* (fractions below at reference latitudes;
+regional daylight *feel* — polar day/night brightness, twilight length —
+is expressed per location through biome environment attributes and the
+temperature model, since the sun position itself is global per dimension
+in Minecraft: a documented approximation of the 2D model):
 
 | Season | Day portion (sunrise→sunset) | Night portion | Day-length multiplier (rate) |
 |---|---|---|---|

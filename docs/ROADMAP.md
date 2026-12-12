@@ -82,8 +82,11 @@ button** on the Create World screen.
 
 Designed (`docs/design/SEASONS_AND_TIME.md`, `GAMEPLAY_SYSTEMS.md`); build
 only after terrain phases. Current focus is terrain/worldgen only.
-- [ ] Seasons engine (`SavedData`): season cycle, temperature offsets,
-      precipitation type, foliage colours, crop modifiers, freezing
+- [ ] Calendar engine (`SavedData`): independent day length
+      (`dayLengthTicks`), year/season durations, transition smoothing;
+      season cycle, temperature offsets, precipitation type, foliage
+      colours, crop modifiers, freezing — globally synchronized clock,
+      regional (2D location-based) effects, no 3D tilt/orbital model
 - [ ] Custom day–night cycle: seasonal day length (manual time advance),
       sleep bridging — own spike with tests before enabling by default
 - [ ] Per-player temperature + wind systems (sampled, cached), HUD feedback,
@@ -100,6 +103,12 @@ only after terrain phases. Current focus is terrain/worldgen only.
 - [ ] Behaviour layer: plant growth/reproduction by field conditions,
       wildlife populations/migration sampled from habitat fields,
       ecological succession on disturbed ground via surface-age field
+- [ ] Renewable-resource stocks (forests, fish, wildlife, freshwater,
+      fertility) with depletion/recovery by environment + player activity;
+      marine ecosystems (reefs, kelp, seagrass, deep-sea) from ocean fields
+- [ ] Agriculture & domestication: crop suitability windows, irrigation/
+      drainage, nutrient rotation/degradation, selective breeding,
+      livestock/pasture management (AGRICULTURE.md)
 - [ ] Rivers/lakes/beaches refinement, cave-biome character by rock type
 
 ## Phase 6 — Volcanoes, earthquakes & secondary hazards

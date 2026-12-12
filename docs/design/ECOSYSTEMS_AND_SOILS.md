@@ -82,7 +82,27 @@ Precomputed per raster column during world creation:
   flows grow forest; fresh ones stay barren — visible succession, driven
   by the same registry that records eruptions/landslides.
 
-## 4. Performance
+## 4. Renewable resources: regeneration & depletion
+
+Resource availability is a **stock with flows**, per region/basin field,
+driven by environment and player activity — never infinite, never fixed:
+
+- **Forests/timber & harvestable plants:** regrowth via succession (§3)
+  at rates by climate/soil; clear-cutting resets surface-age locally.
+- **Fish stocks** (per basin/region): reproduction by habitat/season
+  (OCEANS_AND_MARINE §4), harvest pressure depletes, recovery when rested.
+- **Wildlife & hunting pressure:** sampled populations (§3) decline under
+  sustained hunting, recover under light pressure/protection by habitat.
+- **Freshwater:** lake/aquifer levels from the water balance (HYDROLOGY);
+  overdraw/drought draw stocks down, recharge refills.
+- **Soil fertility for farming:** §AGRICULTURE depletion/rotation/recovery.
+- **Ecosystem recovery:** after depletion/disturbance, recovery follows
+  succession timescales by climate — fast in warm-wet, slow in tundra/
+  desert — so identical player actions have different consequences in
+  different environments. All stocks are interval-sampled counters in
+  `SavedData`, updated on harvest/kill/fishing events and slow ticks.
+
+## 5. Performance
 
 All classification is raster precompute at creation (ecoregion, soil
 profile fields, suitability, sediment). Generation samples O(1) fields.
